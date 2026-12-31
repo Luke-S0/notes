@@ -19,7 +19,7 @@ function refreshNotes() {
     activeNote = {}
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes)) {
-        notesContainer.innerHTML += `<div id="${id}" class="displayed-note" style="background-color: ${noteColourInput.value}">
+        notesContainer.innerHTML += `<div id="${id}" class="displayed-note" style="background-color: ${object.colour}">
             <h2>${object.title}</h2>
             <p style="white-space: pre-line">${object.content}</p>
             <button class="button" onclick="editNote(this)">Edit</button>
