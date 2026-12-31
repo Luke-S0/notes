@@ -14,7 +14,19 @@ title: Tasks App
         <h4 style="grid-area: 2/1;">Content</h4>
         <textarea id="content" style="grid-area: 2 / 2; height: 80px; width: 100%;"></textarea>
         <h4 style="grid-area: 3/1;">Colour</h4>
-        <input type="color" id="colour" value="#1864ab" style="grid-area: 3 / 2; height: 100%; width: 100%;"></input>
+        <select id="colour" style="grid-area: 3 / 2; height: 100%; width: 100%;">
+            <option value="red">Red</option>
+            <option value="orange">Orange</option>
+            <option value="yellow">Yellow</option>
+            <option value="green">Green</option>
+            <option value="teal">Teal</option>
+            <option value="cyan">Cyan</option>
+            <option value="blue" selected>Blue</option>
+            <option value="violet">Violet</option>
+            <option value="grape">Grape</option>
+            <option value="pink">Pink</option>
+            <option value="gray">Gray</option>
+        </select>
     </div>
     
     <button id="submit-note" class="button">Add note</button>

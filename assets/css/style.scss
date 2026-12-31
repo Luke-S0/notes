@@ -33,7 +33,7 @@ input, textarea {
     margin-bottom: 12px;
 }
 
-.button, .choice {
+.button, select {
     border: none;
     border-radius: 12px;
     background-color: #2d3942;
@@ -41,6 +41,10 @@ input, textarea {
     padding: 12px;
     display: inline-block;
     border-radius: 12px;
+}
+
+select {
+    width: 100%
 }
 
 button:hover {

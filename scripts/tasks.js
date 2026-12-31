@@ -16,11 +16,25 @@ const deletionModalCancelBtn = document.getElementById("cancel-delete")
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let activeNote = {}
 
+const colours = {
+    "red": "#c92a2a",
+    "orange": "#d9480f",
+    "yellow": "#e67700",
+    "green": "#2b8a3e",
+    "teal": "#087f5b",
+    "cyan": "#0b7285",
+    "blue": "#1864ab",
+    "violet": "#5f3dc4",
+    "grape": "#862e9c",
+    "pink": "#a61e4d",
+    "gray": "#212529"
+};
+
 function refreshNotes() {
     activeNote = {}
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes)) {
-        notesContainer.innerHTML += `<div id="${id}" class="displayed-note" style="background-color: ${object.colour}">
+        notesContainer.innerHTML += `<div id="${id}" class="displayed-note" style="background-color: ${colours[object.colour]}">
             <h2>${object.title}</h2>
             <p style="white-space: pre-line">${object.content}</p>
             <button class="button" onclick="editNote(this)">Edit</button>
