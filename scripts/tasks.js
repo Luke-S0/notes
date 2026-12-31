@@ -132,6 +132,10 @@ function triggerDeletionModal(element) {
     deletionModalCancelBtn.addEventListener("click", () => {
         deletionModal.close()
     })
+    deletionModalConfirmBtn.addEventListener("click", () => {
+        deleteNote(element)
+        deletionModal.close()
+    })
     
 }
 
@@ -215,10 +219,7 @@ dismissUpdatedNoteBtn.addEventListener("click", () => {
     updateNoteContainer.hidden = true
 })
 
-deletionModalConfirmBtn.addEventListener("click", () => {
-    deleteNote(element)
-    deletionModal.close()
-})
+
 
 metadataModalDismissBtn.addEventListener("click", () => {
     metadataModal.close()
