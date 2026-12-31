@@ -16,7 +16,12 @@ function refreshNotes() {
 }
 
 function updateExistingNote(element) {
-    activeNote = notes[element.parentElement.id]
+    activeNote = {
+        id: element.parentElement.id,
+        content: notes[element.parentElement.id].content
+    }
+
+    return activeNote
 }
 
 function updateNote(mode, activeNote) {
