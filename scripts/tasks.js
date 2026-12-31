@@ -144,7 +144,7 @@ function viewNoteMetadata(element) {
     metadataModalTitle.textContent = notes[element.parentElement.id].title
     metadataModalDateC.textContent = notes[element.parentElement.id].created
     metadataModalDateM.textContent = notes[element.parentElement.id].modified
-    metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id])
+    metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id], null, " ")
 }
 
 function duplicateNote(element) {
