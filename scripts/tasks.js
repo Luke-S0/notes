@@ -33,7 +33,7 @@ function updateNote(mode, activeNote) {
 }
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
-    if (activeNote == {}) {
+    if (Array.from(activeNote).length === 0) {
         updateNote("add")
     } else {
         updateNote("edit", activeNote)
