@@ -51,7 +51,7 @@ function refreshNotes() {
         const noteEditBtn = document.createElement("button")
         noteEditBtn.classList.add("button")
         noteEditBtn.addEventListener("click", () => {
-            editNote(this)
+            editNote(noteEditBtn)
         })
         noteEditBtn.textContent = "Edit"
         noteDiv.appendChild(noteEditBtn)
@@ -59,7 +59,7 @@ function refreshNotes() {
         const noteDeleteBtn = document.createElement("button")
         noteDeleteBtn.classList.add("button")
         noteDeleteBtn.addEventListener("click", () => {
-            deleteNote(this)
+            deleteNote(noteDeleteBtn)
         })
         noteDeleteBtn.textContent = "Delete"
         noteDiv.appendChild(noteDeleteBtn)
