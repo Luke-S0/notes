@@ -7,14 +7,15 @@ const notesDisplay = document.getElementById("notes-display")
 let notes = []
 
 function refreshNotes() {
-    notesDisplay.inner
+    notesDisplay.innerHTML = ""
     for (object of notes) {
-        notesDisplay.innerHTML += `${object.content}`
+        notesDisplay.innerHTML += `<div id="${object.id}">${object.content}<button onclick="updateExistingNote(this)">Edit</button><button onclick="deleteNote(this)">Delete</button></div>`
     }
 }
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
     const newNoteObject = {
+        id: Date.now(),
         content: noteContentInput.value
     }
     notes.push(newNoteObject)
