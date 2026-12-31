@@ -90,7 +90,7 @@ function revealUpdateNoteContainer(heading, buttonLabel, useActiveNote=false) {
     } else{
         noteContentInput.value = ""
         noteTitleInput.value = ""
-        noteColourInput.value = ""
+        noteColourInput.value = "blue"
     }
 }
 
