@@ -15,12 +15,12 @@ const deletionModalCancelBtn = document.getElementById("cancel-delete")
 const metadataModal = document.getElementById("note-metadata")
 const metadataModalTitle = document.getElementById("metadata-container-note-title")
 const metadataModalDateC = document.getElementById("metadata-container-date-created")
-const metadataModalDateM = document.getElementById("metadata-container-date-created")
+const metadataModalDateM = document.getElementById("metadata-container-date-modified")
 const metadataModalJSON = document.getElementById("json-for-note")
 const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
 
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
-let activeNote = {}
+let editingNote = {}
 
 const config = {
     defaultNewNoteColour: localStorage.getItem("default-note-colour"),
@@ -45,7 +45,7 @@ const colours = {
 };
 
 function refreshNotes() {
-    activeNote = {}
+    editingNote = {}
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes).reverse()) {
         const noteDiv = document.createElement("div")
@@ -99,8 +99,8 @@ function refreshNotes() {
     localStorage.setItem("notes", JSON.stringify(notes))
 }
 
-function updateActiveNote(element) {
-    activeNote = {
+function updateEditingNote(element) {
+    editingNote = {
         id: element.parentElement.id,
         title: notes[element.parentElement.id].title,
         content: notes[element.parentElement.id].content,
@@ -110,15 +110,15 @@ function updateActiveNote(element) {
     }
 }
 
-function revealUpdateNoteContainer(heading, buttonLabel, useActiveNote=false) {
+function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
     updateNoteContainer.hidden = false
     updateNoteContainerHeader.textContent = heading
     submitUpdatedNoteBtn.textContent = buttonLabel
 
-    if (useActiveNote) {
-        noteContentInput.value = activeNote.content
-        noteTitleInput.value = activeNote.title
-        noteColourInput.value = activeNote.colour
+    if (useEditingNote) {
+        noteContentInput.value = editingNote.content
+        noteTitleInput.value = editingNote.title
+        noteColourInput.value = editingNote.colour
     } else{
         noteContentInput.value = ""
         noteTitleInput.value = ""
@@ -132,10 +132,7 @@ function triggerDeletionModal(element) {
     deletionModalCancelBtn.addEventListener("click", () => {
         deletionModal.close()
     })
-    deletionModalConfirmBtn.addEventListener("click", () => {
-        deleteNote(element)
-        deletionModal.close()
-    })
+    
 }
 
 function viewNoteMetadata(element) {
@@ -144,9 +141,6 @@ function viewNoteMetadata(element) {
     metadataModalDateC.textContent = notes[element.parentElement.id].created
     metadataModalDateM.textContent = notes[element.parentElement.id].modified
     metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id])
-    metadataModalDismissBtn.addEventListener("click", () => {
-        metadataModal.close()
-    })
 }
 
 function duplicateNote(element) {
@@ -162,12 +156,12 @@ function duplicateNote(element) {
 }
 
 function addNote() {
-    activeNote = {}
+    editingNote = {}
     revealUpdateNoteContainer("Add note", "Add", false)
 }
 
 function editNote(element) {
-    updateActiveNote(element)
+    updateEditingNote(element)
     revealUpdateNoteContainer("Edit note", "Update", true)
 }
 
@@ -177,7 +171,7 @@ function deleteNote(element) {
     refreshNotes()
 }
 
-function updateNote(mode, activeNote) {
+function updateNote(mode, editingNote) {
     if (mode==="add") {
         const newNoteObject = {
             title: noteTitleInput.value,
@@ -192,10 +186,10 @@ function updateNote(mode, activeNote) {
             title: noteTitleInput.value,
             content: noteContentInput.value,
             colour: noteColourInput.value,
-            created: activeNote.created,
+            created: editingNote.created,
             modified: new Date().toISOString()
         }
-        notes[activeNote.id] = updatedNoteObject
+        notes[editingNote.id] = updatedNoteObject
     }
     refreshNotes()
     updateNoteContainer.hidden = true
@@ -204,10 +198,10 @@ function updateNote(mode, activeNote) {
 addNotesBtn.addEventListener("click", addNote)
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
-    if (Object.keys(activeNote).length === 0) {
+    if (Object.keys(editingNote).length === 0) {
         updateNote("add")
     } else {
-        updateNote("edit", activeNote)
+        updateNote("edit", editingNote)
     }
     
 })
@@ -219,4 +213,13 @@ document.addEventListener("DOMContentLoaded", () => {
 dismissUpdatedNoteBtn.addEventListener("click", () => {
     refreshNotes()
     updateNoteContainer.hidden = true
+})
+
+deletionModalConfirmBtn.addEventListener("click", () => {
+    deleteNote(element)
+    deletionModal.close()
+})
+
+metadataModalDismissBtn.addEventListener("click", () => {
+    metadataModal.close()
 })
