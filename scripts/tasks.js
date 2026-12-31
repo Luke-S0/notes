@@ -12,6 +12,12 @@ const deletionModal = document.getElementById("confirm-deletion")
 const deletionModalTitle = document.getElementById("delete-note-container-note-title")
 const deletionModalConfirmBtn = document.getElementById("confirm-delete")
 const deletionModalCancelBtn = document.getElementById("cancel-delete")
+const metadataModal = document.getElementById("note-metadata")
+const metadataModalTitle = document.getElementById("metadata-container-note-title")
+const metadataModalDateC = document.getElementById("metadata-container-date-created")
+const metadataModalDateM = document.getElementById("metadata-container-date-created")
+const metadataModalJSON = document.getElementById("json-for-note")
+const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
 
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let activeNote = {}

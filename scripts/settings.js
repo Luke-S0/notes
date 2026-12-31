@@ -40,7 +40,7 @@ defaultColourSelect.addEventListener("change", () => {
 defaultColourSelect.value = currentConfig.defaultNewNoteColour
 
 sortCheckbox.addEventListener("change", () => {
-    localStorage.setItem("sort-notes-oldest-to-newest", sortCheckbox.value)
+    localStorage.setItem("sort-notes-oldest-to-newest", sortCheckbox.checked)
 })
 
-sortCheckbox.value = currentConfig.sortNotesOldestToNewest
+sortCheckbox.checked = currentConfig.sortNotesOldestToNewest
