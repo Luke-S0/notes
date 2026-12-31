@@ -16,7 +16,7 @@ if (!currentConfig.defaultNewNoteColour) {
 }
 if (!currentConfig.sortNotesOldestToNewest) {
     localStorage.setItem("sort-notes-oldest-to-newest", false)
-    currentConfig.defaultNewNoteColour = false
+    currentConfig.sortNotesOldestToNewest = false
 }
 
 function clearLocalStorage() {

@@ -33,7 +33,7 @@ if (!config.defaultNewNoteColour) {
 }
 if (!config.sortNotesOldestToNewest) {
     localStorage.setItem("sort-notes-oldest-to-newest", false)
-    config.defaultNewNoteColour = false
+    config.sortNotesOldestToNewest = false
 }
 
 const colours = {
