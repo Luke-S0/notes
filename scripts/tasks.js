@@ -16,6 +16,15 @@ const deletionModalCancelBtn = document.getElementById("cancel-delete")
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let activeNote = {}
 
+const config = {
+    defaultNewNoteColour: localStorage.getItem("default-note-colour") 
+}
+
+if (!config.defaultNewNoteColour) {
+    localStorage.setItem("default-note-colour", "blue")
+    config.defaultNewNoteColour = "blue"
+}
+
 const colours = {
     "red": "#c92a2a",
     "orange": "#d9480f",
@@ -90,7 +99,7 @@ function revealUpdateNoteContainer(heading, buttonLabel, useActiveNote=false) {
     } else{
         noteContentInput.value = ""
         noteTitleInput.value = ""
-        noteColourInput.value = "blue"
+        noteColourInput.value = config.defaultNewNoteColour
     }
 }
 

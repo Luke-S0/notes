@@ -22,7 +22,7 @@ function clearLocalStorage() {
 triggerDeleteModalBtn.addEventListener("click", clearLocalStorage)
 
 defaultColourSelect.addEventListener("change", () => {
-    localStorage.setItem("default-note-colour", defaultColourSelect.choice)
+    localStorage.setItem("default-note-colour", defaultColourSelect.value)
 })
 
 defaultColourSelect.value = currentConfig.defaultNewNoteColour
