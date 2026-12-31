@@ -11,7 +11,7 @@ const deletionModalTitle = document.getElementById("delete-note-container-note-t
 const deletionModalConfirmBtn = document.getElementById("confirm-delete")
 const deletionModalCancelBtn = document.getElementById("cancel-delete")
 
-let notes = {}
+let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let activeNote = {}
 
 function refreshNotes() {
@@ -25,6 +25,7 @@ function refreshNotes() {
             <button class="button" onclick="triggerDeletionModal(this)">Delete</button>
         </div>`
     }
+    localStorage.setItem("notes", JSON.stringify(notes))
 }
 
 function updateActiveNote(element) {
@@ -105,4 +106,8 @@ submitUpdatedNoteBtn.addEventListener("click", () => {
         updateNote("edit", activeNote)
     }
     
+})
+
+document.addEventListener("DOMContentLoaded", () => {
+    refreshNotes()
 })
