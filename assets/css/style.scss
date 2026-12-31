@@ -17,6 +17,11 @@ body {
     border-radius: 12px;
 }
 
+input, textarea {
+    background-color: #2d3942;
+    color: #eee
+}
+
 .updateNoteContainer {
     background-color: #252f36;
     color: #eee;
@@ -33,7 +38,6 @@ body {
     padding: 12px;
     display: inline-block;
     border-radius: 12px;
-    margin: 8px;
 }
 
 button:hover {

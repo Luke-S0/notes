@@ -20,7 +20,7 @@ function refreshNotes() {
     for (const [id, object] of Object.entries(notes)) {
         notesContainer.innerHTML += `<div id="${id}" class="displayed-note">
             <h2>${object.title}</h2>
-            <p>${object.content}</p>
+            <p style="white-space: pre-line">${object.content}</p>
             <button class="button" onclick="editNote(this)">Edit</button>
             <button class="button" onclick="triggerDeletionModal(this)">Delete</button>
         </div>`
