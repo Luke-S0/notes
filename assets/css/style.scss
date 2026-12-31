@@ -23,6 +23,8 @@ input, textarea {
     background-color: #2d3942;
     color: #eee;
     border: none;
+    margin:4px;
+    border-radius: 12px;
 }
 
 .updateNoteContainer {
@@ -31,6 +33,7 @@ input, textarea {
     padding: 12px;
     border-radius: 12px;
     margin-bottom: 12px;
+    margin-top:12px;
 }
 
 .button, select {
@@ -44,7 +47,8 @@ input, textarea {
 }
 
 select {
-    width: 100%
+    width: 100%;
+    margin:4px;
 }
 
 button:hover {
