@@ -17,12 +17,17 @@ let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let activeNote = {}
 
 const config = {
-    defaultNewNoteColour: localStorage.getItem("default-note-colour") 
+    defaultNewNoteColour: localStorage.getItem("default-note-colour"),
+    sortNotesOldestToNewest: localStorage.getItem("sort-notes-oldest-to-newest")
 }
 
 if (!config.defaultNewNoteColour) {
     localStorage.setItem("default-note-colour", "blue")
     config.defaultNewNoteColour = "blue"
+}
+if (!config.sortNotesOldestToNewest) {
+    localStorage.setItem("sort-notes-oldest-to-newest", false)
+    config.defaultNewNoteColour = false
 }
 
 const colours = {
@@ -42,7 +47,15 @@ const colours = {
 function refreshNotes() {
     activeNote = {}
     notesContainer.innerHTML = ""
-    for (const [id, object] of Object.entries(notes).reverse()) {
+    let notesArray = []
+    if (config.sortNotesOldestToNewest) {
+        notesArray = Object.entries(notes)
+    }
+    else {
+        notesArray = Object.entries(notes).reverse()
+    }
+    }
+    for (const [id, object] of notesArray) {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
         noteDiv.id = id
