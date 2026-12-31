@@ -54,7 +54,6 @@ function refreshNotes() {
     else {
         notesArray = Object.entries(notes).reverse()
     }
-    }
     for (const [id, object] of notesArray) {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
