@@ -136,8 +136,8 @@ function duplicateNote(element) {
         title: activeNote.title,
         content: activeNote.content,
         colour: activeNote.colour,
-        created: new Date().toDateString(),
-        modified: new Date().toDateString()
+        created: new Date().toISOString(),
+        modified: new Date().toISOString()
     }
 
     refreshNotes()
@@ -165,8 +165,8 @@ function updateNote(mode, activeNote) {
             title: noteTitleInput.value,
             content: noteContentInput.value,
             colour: noteColourInput.value,
-            created: new Date().toDateString(),
-            modified: new Date().toDateString()
+            created: new Date().toISOString(),
+            modified: new Date().toISOString()
         }
         notes[Date.now()] = newNoteObject
     } else if (mode==="edit") {
@@ -175,7 +175,7 @@ function updateNote(mode, activeNote) {
             content: noteContentInput.value,
             colour: noteColourInput.value,
             created: activeNote.created,
-            modified: new Date().toDateString()
+            modified: new Date().toISOString()
         }
         notes[activeNote.id] = updatedNoteObject
     }
