@@ -3,6 +3,7 @@ const addNotesBtn = document.getElementById("add-note")
 const updateNoteContainer = document.getElementById("add-edit-note-container")
 const noteContentInput = document.getElementById("content")
 const noteTitleInput = document.getElementById("title")
+const noteColourInput = document.getElementById("colour")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
 const notesContainer = document.getElementById("notes-container")
 const updateNoteContainerHeader = document.getElementById("update-contaniner-heading")
@@ -18,7 +19,7 @@ function refreshNotes() {
     activeNote = {}
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes)) {
-        notesContainer.innerHTML += `<div id="${id}" class="displayed-note">
+        notesContainer.innerHTML += `<div id="${id}" class="displayed-note" style="background-color: ${noteColourInput.value}">
             <h2>${object.title}</h2>
             <p style="white-space: pre-line">${object.content}</p>
             <button class="button" onclick="editNote(this)">Edit</button>
@@ -32,7 +33,8 @@ function updateActiveNote(element) {
     activeNote = {
         id: element.parentElement.id,
         title: notes[element.parentElement.id].title,
-        content: notes[element.parentElement.id].content
+        content: notes[element.parentElement.id].content,
+        colour: notes[element.parentElement.id].colour
     }
 }
 
@@ -44,9 +46,11 @@ function revealUpdateNoteContainer(heading, buttonLabel, useActiveNote=false) {
     if (useActiveNote) {
         noteContentInput.value = activeNote.content
         noteTitleInput.value = activeNote.title
+        noteColourInput.value = activeNote.colour
     } else{
         noteContentInput.value = ""
         noteTitleInput.value = ""
+        noteColourInput.value = ""
     }
 }
 
@@ -83,13 +87,15 @@ function updateNote(mode, activeNote) {
     if (mode==="add") {
         const newNoteObject = {
             title: noteTitleInput.value,
-            content: noteContentInput.value
+            content: noteContentInput.value,
+            colour: noteColourInput.value
         }
         notes[Date.now()] = newNoteObject
     } else if (mode==="edit") {
         const updatedNoteObject = {
             title: noteTitleInput.value,
-            content: noteContentInput.value
+            content: noteContentInput.value,
+            colour: noteColourInput.value
         }
         notes[activeNote.id] = updatedNoteObject
     }
