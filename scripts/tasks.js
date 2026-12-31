@@ -126,9 +126,9 @@ function triggerDeletionModal(element) {
 function duplicateNote(element) {
     updateActiveNote(element)
     notes[Date.now()] = {
-        title: activeNote.value,
-        content: activeNote.value,
-        colour: activeNote.value
+        title: activeNote.title,
+        content: activeNote.content,
+        colour: activeNote.colour
     }
 
     refreshNotes()
