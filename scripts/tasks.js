@@ -85,6 +85,14 @@ function refreshNotes() {
         })
         noteDuplicateBtn.textContent = "Duplicate"
         noteDiv.appendChild(noteDuplicateBtn)
+
+        const noteMetadataBtn = document.createElement("button")
+        noteMetadataBtn.classList.add("button")
+        noteMetadataBtn.addEventListener("click", () => {
+            viewNoteMetadata(noteMetadataBtn)
+        })
+        noteMetadataBtn.textContent = "Metadata"
+        noteDiv.appendChild(noteMetadataBtn)
         
         notesContainer.appendChild(noteDiv)
     }
@@ -130,12 +138,22 @@ function triggerDeletionModal(element) {
     })
 }
 
+function viewNoteMetadata(element) {
+    metadataModal.showModal()
+    metadataModalTitle.textContent = notes[element.parentElement.id].title
+    metadataModalDateC = notes[element.parentElement.id].created
+    metadataModalDateM = notes[element.parentElement.id].modified
+    metadataModalJSON = JSON.stringify(notes[element.parentElement.id])
+    metadataModalDismissBtn.addEventListener("click", () => {
+        metadataModal.close()
+    })
+}
+
 function duplicateNote(element) {
-    updateActiveNote(element)
     notes[Date.now()] = {
-        title: activeNote.title,
-        content: activeNote.content,
-        colour: activeNote.colour,
+        title: notes[element.parentElement.id].title,
+        content: notes[element.parentElement.id].content,
+        colour: notes[element.parentElement.id].colour,
         created: new Date().toISOString(),
         modified: new Date().toISOString()
     }
