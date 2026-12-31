@@ -6,17 +6,23 @@ const noteTitleInput = document.getElementById("title")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
 const notesContainer = document.getElementById("notes-container")
 const updateNoteContainerHeader = document.getElementById("update-contaniner-heading")
+const deletionModal = document.getElementById("confirm-deletion")
+const deletionModalTitle = document.getElementById("delete-note-container-note-title")
+const deletionModalConfirmBtn = document.getElementById("confirm-delete")
+const deletionModalCancelBtn = document.getElementById("cancel-delete")
+
 let notes = {}
 let activeNote = {}
 
 function refreshNotes() {
+    activeNote = {}
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes)) {
         notesContainer.innerHTML += `<div id="${id}" class="displayed-note">
             <h2>${object.title}</h2>
             <p>${object.content}</p>
             <button class="button" onclick="editNote(this)">Edit</button>
-            <button class="button" onclick="deleteNote(this)">Delete</button>
+            <button class="button" onclick="triggerDeletionModal(this)">Delete</button>
         </div>`
     }
 }
@@ -41,6 +47,18 @@ function revealUpdateNoteContainer(heading, buttonLabel, useActiveNote=false) {
         noteContentInput.value = ""
         noteTitleInput.value = ""
     }
+}
+
+function triggerDeletionModal(element) {
+    deletionModal.showModal()
+    deletionModalTitle.textContent = notes[element.parentElement.id].title
+    deletionModalCancelBtn.addEventListener("click", () => {
+        deletionModal.close()
+    })
+    deletionModalConfirmBtn.addEventListener("click", () => {
+        deleteNote(element)
+        deletionModal.close()
+    })
 }
 
 function addNote() {
@@ -73,7 +91,6 @@ function updateNote(mode, activeNote) {
             content: noteContentInput.value
         }
         notes[activeNote.id] = updatedNoteObject
-        activeNote = {}
     }
     refreshNotes()
     updateNoteContainer.hidden = true
