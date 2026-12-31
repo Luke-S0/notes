@@ -8,9 +8,9 @@ const currentConfig = {
     defaultNewNoteColour: localStorage.getItem("default-note-colour")
 }
 
-if (!config.defaultNewNoteColour) {
+if (!currentConfig.defaultNewNoteColour) {
     localStorage.setItem("default-note-colour", "blue")
-    config.defaultNewNoteColour = "blue"
+    currentConfig.defaultNewNoteColour = "blue"
 }
 
 function clearLocalStorage() {
