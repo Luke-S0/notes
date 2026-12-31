@@ -5,6 +5,7 @@ const noteContentInput = document.getElementById("content")
 const noteTitleInput = document.getElementById("title")
 const noteColourInput = document.getElementById("colour")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
+const dismissUpdatedNoteBtn = document.getElementById("dismiss-update-container")
 const notesContainer = document.getElementById("notes-container")
 const updateNoteContainerHeader = document.getElementById("update-contaniner-heading")
 const deletionModal = document.getElementById("confirm-deletion")
@@ -116,4 +117,9 @@ submitUpdatedNoteBtn.addEventListener("click", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
     refreshNotes()
+})
+
+dismissUpdatedNoteBtn.addEventListener("click", () => {
+    refreshNotes()
+    updateNoteContainer.hidden = true
 })
