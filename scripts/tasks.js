@@ -24,63 +24,24 @@ let editingNote = {}
 
 const config = {
     defaultNewNoteColour: localStorage.getItem("default-note-colour"),
-    theme: localStorage.getItem("theme")
 }
 
 if (!config.defaultNewNoteColour) {
     localStorage.setItem("default-note-colour", "blue")
     config.defaultNewNoteColour = "blue"
 }
-if (!config.theme || !["light", "dark"].includes(config.theme)) {
-    localStorage.setItem("theme", "dark")
-    config.theme = "dark"
-}
-
 const colours = {
-    "red": {
-        "dark": "#c92a2a",
-        "light": "#ffc9c9",
-    },
-    "orange": {
-        "dark": "#d9480f",
-        "light": "#ffd8a8",
-    },
-    "yellow": {
-        "dark": "#e67700",
-        "light": "#ffec99"
-    },
-    "green": {
-        "dark": "#2b8a3e",
-        "light": "#b2f2bb",
-    },
-    "teal": {
-        "dark": "#087f5b",
-        "light": "#96f2d7",
-    },
-    "cyan": {
-        "dark": "#0b7285",
-        "light": "#99e9f2",
-    },
-    "blue": {
-        "dark": "#1864ab",
-        "light": "#a5d8ff",
-    },
-    "violet": {
-        "dark": "#5f3dc4",
-        "light": "#d0bfff",
-    },
-    "grape": {
-        "dark": "#862e9c",
-        "light": "#eebefa",
-    },
-    "pink": {
-        "dark": "#a61e4d",
-        "light": "#fcc2d7"
-    },
-    "gray": {
-        "dark": "#212529",
-        "light": "#e9ecef"
-    }
+    "red": "#c92a2a",
+    "orange": "#d9480f",
+    "yellow": "#e67700",
+    "green": "#2b8a3e",
+    "teal": "#087f5b",
+    "cyan": "#0b7285",
+    "blue": "#1864ab",
+    "violet": "#5f3dc4",
+    "grape": "#862e9c",
+    "pink": "#a61e4d",
+    "gray": "#212529"
 };
 
 function refreshNotes() {
@@ -90,7 +51,7 @@ function refreshNotes() {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
         noteDiv.id = id
-        noteDiv.style.backgroundColor = `${colours[object.colour][config.theme]}`
+        noteDiv.style.backgroundColor = `${colours[object.colour]}`
         
         const noteH2 = document.createElement("h2")
         noteH2.textContent = object.title
