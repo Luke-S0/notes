@@ -9,6 +9,13 @@ body {
     font-family: "Roboto", sans-serif;
     
 }
+
+.displayed-note {
+    background-color: #222;
+    color: #eee;
+    padding: 12px;
+    border-radius: 12px;
+}
 .button, .choice {
     border: none;
     border-radius: 12px;

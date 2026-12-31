@@ -11,7 +11,11 @@ let activeNote = {}
 function refreshNotes() {
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes)) {
-        notesContainer.innerHTML += `<div id="${id}">${object.content}<button onclick="editNote(this)">Edit</button><button onclick="deleteNote(this)">Delete</button></div>`
+        notesContainer.innerHTML += `<div id="${id}" class="displayed-note">
+            <p>${object.content}</p>
+            <button class="button" onclick="editNote(this)">Edit</button>
+            <button class="button" onclick="deleteNote(this)">Delete</button>
+        </div>`
     }
 }
 
