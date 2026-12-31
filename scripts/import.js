@@ -17,8 +17,14 @@ importConfirmModalAbortBtn.addEventListener("click", () => {
 
 importConfirmModalContinueBtn.addEventListener("click", () => {
     if (importConfirmModalConfirmationField.value==="import") {
-        localStorage.setItem("notes", json)
-        importConfirmModal.close()
+        try {
+            testJSON = JSON.parse(json)
+            localStorage.setItem("notes", json)
+            importConfirmModal.close()
+        } catch (err) {
+            importConfirmModalError.hidden = false
+            importConfirmModalError.textContent = `Import failed. The JSON is likely corrupted. ${err}`
+        }
     } else {
         importConfirmModalError.hidden = false
         importConfirmModalError.textContent = "Import failed. Incorrect string inputted into above field."
