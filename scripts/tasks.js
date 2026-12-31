@@ -36,7 +36,7 @@ function refreshNotes() {
     for (const [id, object] of Object.entries(notes)) {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
-        noteDiv.id = object.id
+        noteDiv.id = id
         noteDiv.style.backgroundColor = `${colours[object.colour]}`
         
         const noteH2 = document.createElement("h2")
