@@ -4,7 +4,7 @@ const updateNoteContainer = document.getElementById("add-edit-note-container")
 const noteContentInput = document.getElementById("content")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
 const notesContainer = document.getElementById("notes-container")
-
+const updateNoteContainerHeader = document.getElementById("update-contaniner-heading")
 let notes = {}
 let activeNote = {}
 
@@ -15,14 +15,30 @@ function refreshNotes() {
     }
 }
 
-function updateExistingNote(element) {
+function updateActiveNote(element) {
     activeNote = {
         id: element.parentElement.id,
         content: notes[element.parentElement.id].content
     }
-
-    return activeNote
 }
+
+function revealUpdateNoteContainer(heading, buttonLabel) {
+    updateNoteContainer.hidden = false
+    updateNoteContainerHeader.textContent = heading
+    submitUpdatedNoteBtn.textContent = buttonLabel
+}
+
+function addNote() {
+    activeNote = {}
+    revealUpdateNoteContainer("Add note", "Add")
+    
+}
+
+function editNote(element) {
+    updateActiveNote(element)
+    revealUpdateNoteContainer("Edit note", "Update")
+}
+
 
 function updateNote(mode, activeNote) {
     if (mode==="add") {
@@ -30,12 +46,18 @@ function updateNote(mode, activeNote) {
             content: noteContentInput.value
         }
         notes[Date.now()] = newNoteObject
-        refreshNotes()
     } else if (mode==="edit") {
-        notes[activeNote.id].content = noteContentInput.value
+        const updatedNoteObject = {
+            content: noteContentInput.value
+        }
+        notes[activeNote.id] = updatedNoteObject
         activeNote = {}
     }
+    refreshNotes()
+    updateNoteContainer.hidden = true
 }
+
+addNotesBtn.addEventListener("click", addNote)
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
     if (Object.keys(activeNote).length === 0) {
