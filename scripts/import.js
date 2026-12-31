@@ -34,7 +34,5 @@ importConfirmModalContinueBtn.addEventListener("click", () => {
 importJSONBtn.addEventListener("click", () => {
     setJSONVariableToImportedJSON();
     const lengthOfCurrentConfig = Object.entries(JSON.parse(localStorage.getItem("notes"))).length
-    if (lengthOfCurrentConfig > 0) {
-        importConfirmModal.showModal()
-    }
+    importConfirmModal.showModal()
 })
