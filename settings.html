@@ -1,0 +1,25 @@
+---
+layout: default
+title: Settings
+---
+<h1>Settings</h1>
+<h2>Data Management</h2>
+<p><strong>Delete all notes</strong></p>
+<p>This will permanently delete all your notes.</p>
+<button id="delete-notes" class="button">Delete notes</button>
+<hr>
+<h2>About</h2>
+<div style="text-align: center;">
+    <!-- Insert logo when designed -->
+    <h3>Notes</h3>
+    <p>A minimalist notes app to run in the web browser.</p>
+    <a href="https://github.com/Luke-S0/notes">Source code</a>
+</div>
+
+<dialog id="confirm-all-notes-deletion">
+    <h2>Deletion of all notes is a permanent action.</h2>
+    <p>This cannot be undone. Do you wish to continue?</p>
+    <button id="confirm-delete" class="button">Delete</button>
+    <button id="cancel-delete" class="button">Cancel</button>
+</dialog>
+<script src="scripts/settings.js"></script>

@@ -13,10 +13,16 @@
   </head>
   <body>
     <div class="container-lg px-3 my-5 markdown-body">
-      <div id="navbar-desktop"></div>
+      <div id="navbar-desktop">
+        <a class="button" href="https://luke-s0.github.io/notes/">📝 My notes</a>
+        <a class="button" href="https://luke-s0.github.io/notes/settings">⚙️ Settings</a>
+      </div>
       <div id="navbar-mobile">
         <button class="menu-button" id="mobile-menu-btn" style="width:100%">&#9776; Menu</button>
-        <div id="navbar-mobile-contents" hidden></div>
+        <div id="navbar-mobile-contents" hidden>
+          <a class="mobile-button" href="https://luke-s0.github.io/notes/">📝 My notes</a>
+          <a class="mobile-button" href="https://luke-s0.github.io/notes/settings">⚙️ Settings</a>
+        </div>
       </div>
       {{ content }}
       <p>Copyright (C) Luke-S0 2026</p>
