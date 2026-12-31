@@ -24,6 +24,7 @@ function refreshNotes() {
 function updateActiveNote(element) {
     activeNote = {
         id: element.parentElement.id,
+        title: notes[element.parentElement.id].title,
         content: notes[element.parentElement.id].content
     }
 }
@@ -51,6 +52,12 @@ function addNote() {
 function editNote(element) {
     updateActiveNote(element)
     revealUpdateNoteContainer("Edit note", "Update", true)
+}
+
+function deleteNote(element) {
+    updateNoteContainer.hidden = true
+    delete notes[element.parentElement.id]
+    refreshNotes()
 }
 
 
