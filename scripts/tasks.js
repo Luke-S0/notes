@@ -34,12 +34,37 @@ function refreshNotes() {
     activeNote = {}
     notesContainer.innerHTML = ""
     for (const [id, object] of Object.entries(notes)) {
-        notesContainer.innerHTML += `<div id="${id}" class="displayed-note" style="background-color: ${colours[object.colour]}">
-            <h2>${object.title}</h2>
-            <p style="white-space: pre-line">${object.content}</p>
-            <button class="button" onclick="editNote(this)">Edit</button>
-            <button class="button" onclick="triggerDeletionModal(this)">Delete</button>
-        </div>`
+        const noteDiv = document.createElement("div")
+        noteDiv.classList.add("displayed-note")
+        noteDiv.id = object.id
+        noteDiv.style.backgroundColor = `${colours[object.colour]}`
+        
+        const noteH2 = document.createElement("h2")
+        noteH2.textContent = object.title
+        noteDiv.appendChild(noteH2)
+
+        const noteP = document.createElement("p")
+        noteP.style.whiteSpace = "pre-line"
+        noteP.textContent = object.content
+        noteDiv.appendChild(noteP)
+
+        const noteEditBtn = document.createElement("button")
+        noteEditBtn.classList.add("button")
+        noteEditBtn.addEventListener("click", () => {
+            editNote(this)
+        })
+        noteEditBtn.textContent = "Edit"
+        noteDiv.appendChild(noteEditBtn)
+
+        const noteDeleteBtn = document.createElement("button")
+        noteDeleteBtn.classList.add("button")
+        noteDeleteBtn.addEventListener("click", () => {
+            deleteNote(this)
+        })
+        noteDeleteBtn.textContent = "Delete"
+        noteDiv.appendChild(noteDeleteBtn)
+        
+        notesContainer.appendChild(noteDiv)
     }
     localStorage.setItem("notes", JSON.stringify(notes))
 }
