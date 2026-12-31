@@ -141,9 +141,9 @@ function triggerDeletionModal(element) {
 function viewNoteMetadata(element) {
     metadataModal.showModal()
     metadataModalTitle.textContent = notes[element.parentElement.id].title
-    metadataModalDateC = notes[element.parentElement.id].created
-    metadataModalDateM = notes[element.parentElement.id].modified
-    metadataModalJSON = JSON.stringify(notes[element.parentElement.id])
+    metadataModalDateC.textContent = notes[element.parentElement.id].created
+    metadataModalDateM.textContent = notes[element.parentElement.id].modified
+    metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id])
     metadataModalDismissBtn.addEventListener("click", () => {
         metadataModal.close()
     })
