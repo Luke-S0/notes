@@ -42,7 +42,7 @@ const colours = {
 function refreshNotes() {
     activeNote = {}
     notesContainer.innerHTML = ""
-    for (const [id, object] of Object.entries(notes)) {
+    for (const [id, object] of Object.entries(notes).reverse()) {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
         noteDiv.id = id
@@ -72,6 +72,14 @@ function refreshNotes() {
         })
         noteDeleteBtn.textContent = "Delete"
         noteDiv.appendChild(noteDeleteBtn)
+
+        const noteDuplicateBtn = document.createElement("button")
+        noteDuplicateBtn.classList.add("button")
+        noteDuplicateBtn.addEventListener("click", () => {
+            duplicateNote(noteDuplicateBtn)
+        })
+        noteDuplicateBtn.textContent = "Duplicate"
+        noteDiv.appendChild(noteDuplicateBtn)
         
         notesContainer.appendChild(noteDiv)
     }
@@ -115,10 +123,20 @@ function triggerDeletionModal(element) {
     })
 }
 
+function duplicateNote(element) {
+    updateActiveNote(element)
+    notes[Date.now()] = {
+        title: activeNote.value,
+        content: activeNote.value,
+        colour: activeNote.value
+    }
+
+    refreshNotes()
+}
+
 function addNote() {
     activeNote = {}
     revealUpdateNoteContainer("Add note", "Add", false)
-    
 }
 
 function editNote(element) {
