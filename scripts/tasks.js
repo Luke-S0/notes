@@ -10,8 +10,8 @@ let activeNote = {}
 
 function refreshNotes() {
     notesContainer.innerHTML = ""
-    for (const note of notes) {
-        notesContainer.innerHTML += `<div id="${note.id}">${note.content}<button onclick="updateExistingNote(this)">Edit</button><button onclick="deleteNote(this)">Delete</button></div>`
+    for (const [id, object] of Object.entries(notes)) {
+        notesContainer.innerHTML += `<div id="${id}">${object.content}<button onclick="updateExistingNote(this)">Edit</button><button onclick="deleteNote(this)">Delete</button></div>`
     }
 }
 
@@ -27,11 +27,7 @@ function updateNote(mode, activeNote) {
         notes[Date.now()] = newNoteObject
         refreshNotes()
     } else if (mode==="edit") {
-        for (const note of notes) {
-            if (note.id === activeNote.id) {
-                note.content = activeNote.content
-            }
-        }
+        note[activeNote.id].content = activeNote.content
         activeNote = {}
     }
 }
