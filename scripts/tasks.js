@@ -59,7 +59,7 @@ function refreshNotes() {
         const noteDeleteBtn = document.createElement("button")
         noteDeleteBtn.classList.add("button")
         noteDeleteBtn.addEventListener("click", () => {
-            deleteNote(noteDeleteBtn)
+            triggerDeletionModal(noteDeleteBtn)
         })
         noteDeleteBtn.textContent = "Delete"
         noteDiv.appendChild(noteDeleteBtn)
