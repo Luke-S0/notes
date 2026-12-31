@@ -1,0 +1,19 @@
+---
+layout: default
+title: Import JSON
+---
+<body>
+    <h2>Paste the JSON to import below.</h2>
+    <textarea id="json-import-entry"></textarea>
+    <button id="import-json" class="button">Import</button>
+
+    <dialog id="confirm-import">
+        <h2>Your existing notes will be overwritten.</h2>
+        <p>Type "import" to continue.</p>
+        <input type="text" id="import-confirmation-field">
+        <p id="import-error" style="color: red"></p>
+        <button id="import-abort" class="button">Cancel</button>
+        <button id="import-btn" class="button">Import</button>
+    </dialog>
+</body>
+<script src="../scripts/importExport.js"></script>

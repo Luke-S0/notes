@@ -1,3 +1,33 @@
-function exportNotes() {
-    return JSON.stringify(localStorage.getItem("notes"))
+const importJSONEntryField = document.getElementById("json-import-entry")
+const importJSONBtn = document.getElementById("import-json")
+const importConfirmModal = document.getElementById("confirm-import")
+const importConfirmModalConfirmationField = document.getElementById("import-confirmation-field")
+const importConfirmModalAbortBtn = document.getElementById("import-abort")
+const importConfirmModalContinueBtn = document.getElementById("import-btn")
+const importConfirmModalError = document.getElementById("import-error")
+
+let json = ""
+function setJSONVariableToImportedJSON() {
+    json = importJSONEntryField.value
 }
+
+importConfirmModalAbortBtn.addEventListener("click", () => {
+    importConfirmModal.close()
+})
+
+importConfirmModalContinueBtn.addEventListener("click", () => {
+    if (importConfirmModalConfirmationField==="import") {
+        localStorage.setItem("notes", json)
+        importConfirmModal.close()
+    } else {
+        importConfirmModalError.textContent = "Import failed. Incorrect string inputted into above field."
+    }
+})
+
+importJSONBtn.addEventListener("click", () => {
+    setJSONVariableToImportedJSON();
+    const lengthOfCurrentConfig = Object.entries(JSON.parse(localStorage.getItem("notes"))).length
+    if (lengthOfCurrentConfig > 0) {
+        importConfirmModal.showModal()
+    }
+})
