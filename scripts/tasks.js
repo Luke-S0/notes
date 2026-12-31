@@ -60,7 +60,6 @@ function deleteNote(element) {
     refreshNotes()
 }
 
-
 function updateNote(mode, activeNote) {
     if (mode==="add") {
         const newNoteObject = {
