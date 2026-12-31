@@ -32,13 +32,13 @@ function updateNote(mode, activeNote) {
         notes[Date.now()] = newNoteObject
         refreshNotes()
     } else if (mode==="edit") {
-        notes[activeNote.id].content = activeNote.content
+        notes[activeNote.id].content = noteContentInput.value
         activeNote = {}
     }
 }
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
-    if (Array.from(activeNote).length === 0) {
+    if (Object.keys(activeNote).length === 0) {
         updateNote("add")
     } else {
         updateNote("edit", activeNote)
