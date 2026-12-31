@@ -27,7 +27,7 @@ function updateNote(mode, activeNote) {
         notes[Date.now()] = newNoteObject
         refreshNotes()
     } else if (mode==="edit") {
-        note[activeNote.id].content = activeNote.content
+        notes[activeNote.id].content = activeNote.content
         activeNote = {}
     }
 }
