@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      <div id="navbar-desktop"></div>
+      <div id="navbar-mobile">
+        <button class="menu-button" id="mobile-menu-btn" style="width:100%">&#9776; Menu</button>
+        <div id="navbar-mobile-contents" hidden></div>
+      </div>
+      {{ content }}
+      <p>Copyright (C) Luke-S0 2026</p>
+    </div>
+    
+    <script src="scripts/mobileMenu.js" defer></script>
+    
+  </body>
+</html>
