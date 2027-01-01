@@ -139,8 +139,12 @@ function updateEditingNote(element) {
 
 function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
     updateNoteContainer.hidden = false
+    notesContainer.hidden = true
+    addNotesBtn.hidden = true
+    dismissUpdatedNoteBtn.hidden = false
     updateNoteContainerHeader.textContent = heading
     submitUpdatedNoteBtn.textContent = buttonLabel
+    
 
     if (useEditingNote) {
         noteContentInput.value = editingNote.content
@@ -151,6 +155,13 @@ function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
         noteTitleInput.value = ""
         noteColourInput.value = config.defaultNewNoteColour
     }
+}
+
+function hideUpdateNoteContainer() {
+    updateNoteContainer.hidden = true
+    notesContainer.hidden = false
+    addNotesBtn.hidden = false
+    dismissUpdatedNoteBtn.hidden = true
 }
 
 function triggerDeletionModal(element) {
@@ -213,16 +224,16 @@ function duplicateNote(element) {
 
 function addNote() {
     editingNote = {}
-    revealUpdateNoteContainer("Add note", "Add", false)
+    revealUpdateNoteContainer("Create a new note", "Add", false)
 }
 
 function editNote(element) {
     updateEditingNote(element)
-    revealUpdateNoteContainer("Edit note", "Update", true)
+    revealUpdateNoteContainer(`Edit "${editingNote.title}"`, "Update", true)
 }
 
 function deleteNote(element) {
-    updateNoteContainer.hidden = true
+    hideUpdateNoteContainer()
     delete notes[element.parentElement.id]
     notesOrder.splice(notesOrder.indexOf(Number(element.parentElement.id)),1)
     refreshNotes()
@@ -251,7 +262,7 @@ function updateNote(mode, editingNote) {
         notes[editingNote.id] = updatedNoteObject
     }
     refreshNotes()
-    updateNoteContainer.hidden = true
+    hideUpdateNoteContainer()
 }
 
 addNotesBtn.addEventListener("click", addNote)
@@ -271,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 dismissUpdatedNoteBtn.addEventListener("click", () => {
     refreshNotes()
-    updateNoteContainer.hidden = true
+    hideUpdateNoteContainer()
 })
 
 
