@@ -227,3 +227,147 @@ body.dark-theme {
         color: #eee;
     }
 }
+
+
+body.light-theme {
+    background-color:#eee;
+    color: #222;
+    
+
+    .button, select {
+        background-color: #e9ecef;
+        color: #222;
+    }
+
+    .displayed-note {
+        background-color: #e9ecef;
+        color: #222;
+    }
+    
+    .displayed-note.red {
+        background-color: #ffc9c9;
+
+        .button {
+            background-color: #fff5f5;
+        }
+    }
+
+    .displayed-note.orange {
+        background-color: #ffd8a8;
+
+        .button {
+            background-color: #fff4e6;
+        }
+    }
+
+    .displayed-note.yellow {
+        background-color: #ffec99;
+
+        .button {
+            background-color: #fff9db;
+        }
+    }
+
+    .displayed-note.lime {
+        background-color: #d8f5a2;
+
+        .button {
+            background-color: #f4fce3;
+        }
+    }
+
+    .displayed-note.green {
+        background-color: #b2f2bb;
+
+        .button {
+            background-color: #ebfbee;
+        }
+    }
+
+    .displayed-note.teal {
+        background-color: #96f2d7;
+
+        .button {
+            background-color: #e6fcf5;
+        }
+    }
+
+    .displayed-note.cyan {
+        background-color: #99e9f2;
+
+        .button {
+            background-color: #e3fafc;
+        }
+    }
+
+    .displayed-note.blue {
+        background-color: #a5d8ff;
+
+        .button {
+            background-color: #e7f5ff;
+        }
+    }
+
+    .displayed-note.indigo {
+        background-color: #bac8ff;
+
+        .button {
+            background-color: #edf2ff;
+        }
+    }
+
+    .displayed-note.violet {
+        background-color: #d0bfff;
+
+        .button {
+            background-color: #f3f0ff;
+        }
+    }
+
+    .displayed-note.grape {
+        background-color: #eebefa;
+
+        .button {
+            background-color: #f8f0fc;
+        }
+    }
+
+    .displayed-note.pink {
+        background-color: #fcc2d7;
+
+        .button {
+            background-color: #fff0f6;
+        }
+    }
+
+    .displayed-note.gray {
+        background-color: #e9ecef;
+
+        .button {
+            background-color: #f8f9fa;
+        }
+    }
+
+    
+
+    input, textarea {
+        background-color: #e9ecef;
+        color: #eee;
+    }
+
+    .updateNoteContainer {
+        background-color: #f1f3f5;
+        color: #eee;
+    }
+
+
+    .mobile-button {
+        background-color: #dee2e6;
+        color: #eee;
+    }
+
+    .menu-button {
+        background-color: #dee2e6;
+        color: #eee;
+    }
+}
