@@ -174,24 +174,24 @@ function viewNoteMetadata(element) {
 
 function moveNoteUp(element) {
     const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
-    if (notesOrder.indexOf(element.parentElement.id) === 0) {
+    if (indexOfNoteId === 0) {
         console.log("Cannot move note up")
         return
+    } else {
+        notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
+        refreshNotes()
     }
-    notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
-
-    refreshNotes()
 }
 
 function moveNoteDown(element) {
     const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
-    if (notesOrder.indexOf(element.parentElement.id) === notesOrder.length-1) {
+    if (indexOfNoteId === notesOrder.length-1) {
         console.log("Cannot move note down")
         return
+    } else {
+        notesOrder[indexOfNoteId+1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId+1])[0]
+        refreshNotes()
     }
-    notesOrder[indexOfNoteId+1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId+1])[0]
-
-    refreshNotes()
 }
 
 function duplicateNote(element) {
