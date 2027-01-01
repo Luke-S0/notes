@@ -4,15 +4,6 @@ const deletionModalConfirmBtn = document.getElementById("confirm-delete")
 const deletionModalCancelBtn = document.getElementById("cancel-delete")
 const defaultColourSelect = document.getElementById("default-new-notes-colour")
 
-const currentConfig = {
-    defaultNewNoteColour: localStorage.getItem("default-note-colour"),
-}
-
-if (!currentConfig.defaultNewNoteColour) {
-    localStorage.setItem("default-note-colour", "blue")
-    currentConfig.defaultNewNoteColour = "blue"
-}
-
 function clearLocalStorage() {
     deletionModal.showModal()
     deletionModalConfirmBtn.addEventListener("click", () => {
@@ -32,4 +23,4 @@ defaultColourSelect.addEventListener("change", () => {
     localStorage.setItem("default-note-colour", defaultColourSelect.value)
 })
 
-defaultColourSelect.value = currentConfig.defaultNewNoteColour
+defaultColourSelect.value = config.defaultNewNoteColour
