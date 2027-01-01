@@ -222,7 +222,7 @@ function editNote(element) {
 function deleteNote(element) {
     updateNoteContainer.hidden = true
     delete notes[element.parentElement.id]
-    notesOrder.splice(notesOrder.indexOf(element.parentElement.id),1)
+    notesOrder.splice(notesOrder.indexOf(Number(element.parentElement.id)),1)
     refreshNotes()
 }
 
