@@ -69,6 +69,22 @@ function refreshNotes() {
         noteP.style.whiteSpace = "pre-line"
         noteP.textContent = notes[id].content
         noteDiv.appendChild(noteP)
+        
+        const noteUpBtn = document.createElement("button")
+        noteUpBtn.classList.add("button")
+        noteUpBtn.addEventListener("click", () => {
+            moveNoteUp(noteUpBtn)
+        })
+        noteUpBtn.textContent = "▲"
+        noteDiv.appendChild(noteUpBtn)
+
+        const noteDownBtn = document.createElement("button")
+        noteDownBtn.classList.add("button")
+        noteDownBtn.addEventListener("click", () => {
+            moveNoteDown(noteDownBtn)
+        })
+        noteDownBtn.textContent = "▼"
+        noteDiv.appendChild(noteDownBtn)
 
         const noteEditBtn = document.createElement("button")
         noteEditBtn.classList.add("button")
@@ -91,7 +107,7 @@ function refreshNotes() {
         noteDuplicateBtn.addEventListener("click", () => {
             duplicateNote(noteDuplicateBtn)
         })
-        noteDuplicateBtn.textContent = "Duplicate"
+        noteDuplicateBtn.textContent = "Copy"
         noteDiv.appendChild(noteDuplicateBtn)
 
         const noteMetadataBtn = document.createElement("button")
@@ -99,24 +115,10 @@ function refreshNotes() {
         noteMetadataBtn.addEventListener("click", () => {
             viewNoteMetadata(noteMetadataBtn)
         })
-        noteMetadataBtn.textContent = "🛈"
+        noteMetadataBtn.textContent = "Info"
         noteDiv.appendChild(noteMetadataBtn)
 
-        const noteUpBtn = document.createElement("button")
-        noteUpBtn.classList.add("button")
-        noteUpBtn.addEventListener("click", () => {
-            moveNoteUp(noteUpBtn)
-        })
-        noteUpBtn.textContent = "▲"
-        noteDiv.appendChild(noteUpBtn)
-
-        const noteDownBtn = document.createElement("button")
-        noteDownBtn.classList.add("button")
-        noteDownBtn.addEventListener("click", () => {
-            moveNoteDown(noteDownBtn)
-        })
-        noteDownBtn.textContent = "▼"
-        noteDiv.appendChild(noteDownBtn)
+        
         
         notesContainer.appendChild(noteDiv)
     }
