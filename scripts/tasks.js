@@ -39,8 +39,9 @@ function refreshNotes() {
     for (const id of notesOrder) {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
+        noteDiv.classList.add(notes[id].colour)
         noteDiv.id = id
-        noteDiv.classList = [notes[id].colour]
+        
         
         const noteH2 = document.createElement("h2")
         noteH2.textContent = notes[id].title
