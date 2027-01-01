@@ -17,6 +17,7 @@ function clearLocalStorage() {
     deletionModal.showModal()
     deletionModalConfirmBtn.addEventListener("click", () => {
         localStorage.removeItem("notes")
+        localStorage.removeItem("order")
         alert("Local storage has been cleared.")
         deletionModal.close()
     })
