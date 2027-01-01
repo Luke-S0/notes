@@ -20,6 +20,7 @@ importConfirmModalContinueBtn.addEventListener("click", () => {
         try {
             testJSON = JSON.parse(json)
             localStorage.setItem("notes", json)
+            localStorage.removeItem("order")
             importConfirmModal.close()
         } catch (err) {
             importConfirmModalError.hidden = false
