@@ -139,7 +139,8 @@ function updateEditingNote(element) {
 
 function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
     updateNoteContainer.hidden = false
-    notesContainer.hidden = true
+    notesContainer.inert = true
+    notesContainer.style.opacity = 0.3
     addNotesBtn.hidden = true
     dismissUpdatedNoteBtn.hidden = false
     updateNoteContainerHeader.textContent = heading
@@ -159,7 +160,8 @@ function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
 
 function hideUpdateNoteContainer() {
     updateNoteContainer.hidden = true
-    notesContainer.hidden = false
+    notesContainer.inert = false
+    notesContainer.style.opacity = 1
     addNotesBtn.hidden = false
     dismissUpdatedNoteBtn.hidden = true
 }
