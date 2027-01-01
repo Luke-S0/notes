@@ -5,6 +5,7 @@ const noteContentInput = document.getElementById("content")
 const noteTitleInput = document.getElementById("title")
 const noteColourInput = document.getElementById("colour")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
+const submitNoteError = document.getElementById("submit-note-error")
 const dismissUpdatedNoteBtn = document.getElementById("dismiss-update-container")
 const notesContainer = document.getElementById("notes-container")
 const updateNoteContainerHeader = document.getElementById("update-contaniner-heading")
@@ -148,6 +149,7 @@ function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
     dismissUpdatedNoteBtn.hidden = false
     updateNoteContainerHeader.textContent = heading
     submitUpdatedNoteBtn.textContent = buttonLabel
+    submitNoteError.hidden = true
     
 
     if (useEditingNote) {
@@ -167,6 +169,21 @@ function hideUpdateNoteContainer() {
     notesContainer.style.opacity = 1
     addNotesBtn.hidden = false
     dismissUpdatedNoteBtn.hidden = true
+}
+
+function checkUpdateNoteFields() {
+    if (noteTitleInput.value === "") {
+        submitNoteError.hidden = false
+        submitNoteError.textContent = "Title cannot be empty."
+        return false
+    }
+    if (noteContentInput.value === "") {
+        submitNoteError.hidden = false
+        submitNoteError.textContent = "Content cannot be empty"
+        return false
+    }
+
+    return true
 }
 
 function triggerDeletionModal(element) {
@@ -268,12 +285,13 @@ function updateNote(mode, editingNote) {
 addNotesBtn.addEventListener("click", addNote)
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
-    if (Object.keys(editingNote).length === 0) {
-        updateNote("add")
-    } else {
-        updateNote("edit", editingNote)
+    if (checkUpdateNoteFields()) {
+        if (Object.keys(editingNote).length === 0) {
+            updateNote("add")
+        } else {
+            updateNote("edit", editingNote)
+        }
     }
-    
 })
 
 document.addEventListener("DOMContentLoaded", () => {
