@@ -25,7 +25,7 @@ let editingNote = {}
 let notesOrder = JSON.parse(localStorage.getItem("order")) || []
 if (notesOrder.length === 0) {
     for (const id of Object.keys(notes)) {
-        notesOrder.unshift(id)
+        notesOrder.unshift(Number(id))
     }
 }
 
