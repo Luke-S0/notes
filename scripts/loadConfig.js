@@ -13,9 +13,11 @@ if (!config.theme) {
     config.theme = "dark"
 }
 
-if (config.theme === "light") {
-    document.body.classList.add("light-theme")
-}
-else {
-    document.body.classList.add("dark-theme")
-}
+document.addEventListener("DOMContentLoaded", () => {
+    if (config.theme === "light") {
+        document.body.classList.add("light-theme")
+    }
+    else {
+        document.body.classList.add("dark-theme")
+    }
+})
