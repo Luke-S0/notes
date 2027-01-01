@@ -234,7 +234,12 @@ body.light-theme {
     color: #222;
     
 
-    .button, select {
+    .button{
+        background-color: #495057;
+        color: #eee;
+    }
+
+    select {
         background-color: #e9ecef;
         color: #222;
     }
@@ -352,22 +357,24 @@ body.light-theme {
 
     input, textarea {
         background-color: #e9ecef;
-        color: #eee;
+        color: #222;
     }
 
     .updateNoteContainer {
         background-color: #f1f3f5;
-        color: #eee;
+        color: #222;
     }
 
 
     .mobile-button {
-        background-color: #dee2e6;
+        background-color: #495057;
         color: #eee;
+        border-color: none
     }
 
     .menu-button {
-        background-color: #dee2e6;
+        background-color: #495057;
         color: #eee;
+        border-color: none;
     }
 }
