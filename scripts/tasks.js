@@ -151,7 +151,7 @@ function viewNoteMetadata(element) {
 }
 
 function moveNoteUp(element) {
-    const indexOfNoteId = notesOrder.indexOf(element.parentElement.id)
+    const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
     if (notesOrder.indexOf(element.parentElement.id) === 0) {
         console.log("Cannot move note up")
         return
