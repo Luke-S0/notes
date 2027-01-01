@@ -37,6 +37,7 @@ if (!config.defaultNewNoteColour) {
     localStorage.setItem("default-note-colour", "blue")
     config.defaultNewNoteColour = "blue"
 }
+
 const colours = {
     "red": "#c92a2a",
     "orange": "#d9480f",
@@ -100,6 +101,22 @@ function refreshNotes() {
         })
         noteMetadataBtn.textContent = "Metadata"
         noteDiv.appendChild(noteMetadataBtn)
+
+        const noteUpBtn = document.createElement("button")
+        noteUpBtn.classList.add("button")
+        noteUpBtn.addEventListener("click", () => {
+            moveNoteUp(noteUpBtn)
+        })
+        noteUpBtn.textContent = "🡅"
+        noteDiv.appendChild(noteUpBtn)
+
+        const noteDownBtn = document.createElement("button")
+        noteDownBtn.classList.add("button")
+        noteDownBtn.addEventListener("click", () => {
+            moveNoteDown(noteDownBtn)
+        })
+        noteDownBtn.textContent = "🡇"
+        noteDiv.appendChild(noteDownBtn)
         
         notesContainer.appendChild(noteDiv)
     }
@@ -164,7 +181,17 @@ function moveNoteUp(element) {
     notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
 
     refreshNotes()
+}
 
+function moveNoteDown(element) {
+    const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
+    if (notesOrder.indexOf(element.parentElement.id) === notesOrder.length-1) {
+        console.log("Cannot move note down")
+        return
+    }
+    notesOrder[indexOfNoteId+1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId+1])[0]
+
+    refreshNotes()
 }
 
 function duplicateNote(element) {
