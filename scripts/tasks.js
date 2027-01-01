@@ -156,7 +156,7 @@ function moveNoteUp(element) {
         console.log("Cannot move note up")
         return
     }
-    notesArray[indexOfNoteId-1] = notesArray.splice(indexOfNoteId, 1, notesArray[indexOfNoteId-1])[0]
+    notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
 
     refreshNotes()
 
