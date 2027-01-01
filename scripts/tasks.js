@@ -99,7 +99,7 @@ function refreshNotes() {
         noteMetadataBtn.addEventListener("click", () => {
             viewNoteMetadata(noteMetadataBtn)
         })
-        noteMetadataBtn.textContent = "Metadata"
+        noteMetadataBtn.textContent = "🛈"
         noteDiv.appendChild(noteMetadataBtn)
 
         const noteUpBtn = document.createElement("button")
