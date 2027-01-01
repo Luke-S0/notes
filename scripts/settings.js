@@ -26,6 +26,7 @@ defaultColourSelect.addEventListener("change", () => {
 
 themeDropdown.addEventListener("change", () => {
     localStorage.setItem("theme", themeDropdown.value)
+    reload()
 })
 
 defaultColourSelect.value = config.defaultNewNoteColour
