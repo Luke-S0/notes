@@ -19,6 +19,8 @@ const metadataModalDateC = document.getElementById("metadata-container-date-crea
 const metadataModalDateM = document.getElementById("metadata-container-date-modified")
 const metadataModalJSON = document.getElementById("json-for-note")
 const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
+const uncaughtErrorContainer = document.getElementById("uncaught-error-container")
+const uncaughtErrorMsg = document.getElementById("uncaught-error-msg")
 
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let editingNote = {}
@@ -315,4 +317,9 @@ deletionModalCancelBtn.addEventListener("click", () => {
 deletionModalConfirmBtn.addEventListener("click", () => {
     deleteNote(elementOfNoteToDelete)
     deletionModal.close()
+})
+
+window.addEventListener("error", (e) => {
+    uncaughtErrorContainer.hidden = false;
+    uncaughtErrorMsg = e.error
 })
