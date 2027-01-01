@@ -83,6 +83,11 @@ body {
             display: block;
         }
     }
+    
+    dialog {
+        border-radius: 12px;
+        border-width:1px;
+    }
 }
 
 body.dark-theme {
@@ -225,6 +230,14 @@ body.dark-theme {
     .menu-button {
         background-color: #343a40;
         color: #eee;
+    }
+
+    dialog {
+        background-color: #212529;
+        color: #eee
+    }
+    dialog::backdrop {
+        background-color: rgba(26, 28, 30, 0.7);
     }
 }
 
@@ -389,5 +402,13 @@ body.light-theme {
         background-color: #495057;
         color: #eee;
         border-color: none;
+    }
+
+    dialog {
+        background-color: #f1f3f5;
+        color: #222
+    }
+    dialog::backdrop {
+        background-color: rgba(241, 243, 245,0.7);
     }
 }
