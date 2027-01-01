@@ -33,23 +33,6 @@ if (notesOrder.length === 0) {
     }
 }
 
-
-const colours = {
-    "red": "#c92a2a",
-    "orange": "#d9480f",
-    "yellow": "#e67700",
-    "lime": "#5c940d",
-    "green": "#2b8a3e",
-    "teal": "#087f5b",
-    "cyan": "#0b7285",
-    "blue": "#1864ab",
-    "indigo": "#364fc7",
-    "violet": "#5f3dc4",
-    "grape": "#862e9c",
-    "pink": "#a61e4d",
-    "gray": "#212529"
-};
-
 function refreshNotes() {
     editingNote = {}
     notesContainer.innerHTML = ""
@@ -57,7 +40,7 @@ function refreshNotes() {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
         noteDiv.id = id
-        noteDiv.style.backgroundColor = `${colours[notes[id].colour]}`
+        noteDiv.classList = [notes[id].colour]
         
         const noteH2 = document.createElement("h2")
         noteH2.textContent = notes[id].title

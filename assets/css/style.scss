@@ -3,110 +3,211 @@
 
 @import "{{ site.theme }}";
 
-body {
-    background-color:#121212;
-    color: #eee;
-    font-family: "Roboto", "Noto Sans Symbols 2", sans-serif;
-    
-}
-
-.displayed-note {
-    background-color: #212529;
-    color: #eee;
-    padding: 12px;
-    border-radius: 12px;
-    margin-top: 12px;
-    margin-bottom: 12px;
-}
-
-input, textarea {
-    background-color: #343a40;
-    color: #eee;
-    border: none;
-    margin:4px;
-    border-radius: 12px;
-}
-
-.updateNoteContainer {
-    background-color: #212529;
-    color: #eee;
-    padding: 12px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    margin-top:12px;
-}
-
-.button, select {
-    border: none;
-    border-radius: 12px;
-    background-color: #343a40;
-    color: #eee;
-    padding: 12px;
-    display: inline-block;
-    border-radius: 12px;
-}
-
-.button {
-    margin-right: 8px;
-}
-select {
-    width: 100%;
-    margin:4px;
-}
-
-button:hover {
-    text-decoration: none !important;
-}
-
-
-.mobile-button {
-    border: 2px solid #464d55;
-    border-radius: 12px;
-    background-color: #343a40;
-    color: #eee;
-    padding: 12px;
-    display: inline-block;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    width:100%;
-    text-align:left
-}
-
-.menu-button {
-    border: 2px solid #464d55;
-    border-radius: 12px;
-    background-color: #343a40;
-    color: #eee;
-    padding: 12px;
-    display: inline-block;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    width:100%;
-    text-align:left
-}
-
-.markdown-body {
-    h1,h2,h3,h4,h5,h6 {
-        border-bottom: none;
+body.dark-theme {
+    .button, select {
+        border: none;
+        border-radius: 12px;
+        background-color: #343a40;
+        color: #eee;
+        padding: 12px;
+        display: inline-block;
+        border-radius: 12px;
     }
 
-    font-family: "Roboto", sans-serif;
-}
+    .button {
+        margin-right: 8px;
+    }
+    
+    .displayed-note {
+        background-color: #212529;
+        color: #eee;
+        padding: 12px;
+        border-radius: 12px;
+        margin-top: 12px;
+        margin-bottom: 12px;
 
-#navbar-mobile {
-    display: block;
-}
+        .red {
+            background-color: #c92a2a;
 
-#navbar-desktop {
-    display: none;
-}
+            .button {
+                background-color: #fa5252;
+            }
+        }
 
-@media screen and (min-width:960px) {
+        .orange {
+            background-color: #d9480f;
+
+            .button {
+                background-color: #fd7e14;
+            }
+        }
+
+        .yellow {
+            background-color: #e67700;
+
+            .button {
+                background-color: #fab005;
+            }
+        }
+
+        .lime {
+            background-color: #5c940d;
+
+            .button {
+                background-color: #82c91e;
+            }
+        }
+
+        .green {
+            background-color: #2b8a3e;
+
+            .button {
+                background-color: #40c057;
+            }
+        }
+
+        .teal {
+            background-color: #087f5b;
+
+            .button {
+                background-color: #12b886;
+            }
+        }
+
+        .cyan {
+            background-color: #0b7285;
+
+            .button {
+                background-color: #15aabf;
+            }
+        }
+
+        .blue {
+            background-color: #1864ab;
+
+            .button {
+                background-color: #228be6;
+            }
+        }
+
+        .indigo {
+            background-color: #364fc7;
+
+            .button {
+                background-color: #4c6ef5;
+            }
+        }
+
+        .violet {
+            background-color: #5f3dc4;
+
+            .button {
+                background-color: #7950f2;
+            }
+        }
+
+        .grape {
+            background-color: #862e9c;
+
+            .button {
+                background-color: #be4bdb;
+            }
+        }
+
+        .pink {
+            background-color: #a61e4d;
+
+            .button {
+                background-color: #e64980;
+            }
+        }
+
+        .gray {
+            background-color: #212529;
+
+            .button {
+                background-color: #868e96;
+            }
+        }
+
+        
+    }
+
+    input, textarea {
+        background-color: #343a40;
+        color: #eee;
+        border: none;
+        margin:4px;
+        border-radius: 12px;
+    }
+
+    .updateNoteContainer {
+        background-color: #212529;
+        color: #eee;
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        margin-top:12px;
+    }
+    select {
+        width: 100%;
+        margin:4px;
+    }
+
+    button:hover {
+        text-decoration: none !important;
+    }
+
+
+    .mobile-button {
+        border: 2px solid #464d55;
+        border-radius: 12px;
+        background-color: #343a40;
+        color: #eee;
+        padding: 12px;
+        display: inline-block;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        width:100%;
+        text-align:left
+    }
+
+    .menu-button {
+        border: 2px solid #464d55;
+        border-radius: 12px;
+        background-color: #343a40;
+        color: #eee;
+        padding: 12px;
+        display: inline-block;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        width:100%;
+        text-align:left
+    }
+
+    .markdown-body {
+        h1,h2,h3,h4,h5,h6 {
+            border-bottom: none;
+        }
+
+        font-family: "Roboto", sans-serif;
+    }
+
     #navbar-mobile {
-        display: none;
+        display: block;
     }
 
     #navbar-desktop {
-        display: block;
+        display: none;
+    }
+
+    @media screen and (min-width:960px) {
+        #navbar-mobile {
+            display: none;
+        }
+
+        #navbar-desktop {
+            display: block;
+        }
     }
 }
