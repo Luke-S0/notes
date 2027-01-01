@@ -21,7 +21,7 @@ const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
 
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let editingNote = {}
-let noteIdToDelete = "";
+let elementOfNoteToDelete = "";
 
 let notesOrder = JSON.parse(localStorage.getItem("order")) || []
 if (notesOrder.length === 0) {
@@ -170,9 +170,9 @@ function hideUpdateNoteContainer() {
 }
 
 function triggerDeletionModal(element) {
-    noteIdToDelete = element.parentElement.id
+    elementOfNoteToDelete = element
     deletionModal.showModal()
-    deletionModalTitle.textContent = notes[noteIdToDelete].title
+    deletionModalTitle.textContent = notes[elementOfNoteToDelete.parentElement.id].title
     
 }
 
@@ -236,6 +236,7 @@ function deleteNote(element) {
     delete notes[element.parentElement.id]
     notesOrder.splice(notesOrder.indexOf(Number(element.parentElement.id)),1)
     refreshNotes()
+    elementOfNoteToDelete = ""
 }
 
 function updateNote(mode, editingNote) {
@@ -294,6 +295,6 @@ deletionModalCancelBtn.addEventListener("click", () => {
     deletionModal.close()
 })
 deletionModalConfirmBtn.addEventListener("click", () => {
-    deleteNote(noteIdToDelete)
+    deleteNote(elementOfNoteToDelete)
     deletionModal.close()
 })
