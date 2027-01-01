@@ -22,6 +22,8 @@ const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let editingNote = {}
 
+let notesOrder = JSON.parse(localStorage.getItem("order")) || []
+
 const config = {
     defaultNewNoteColour: localStorage.getItem("default-note-colour"),
 }
@@ -47,19 +49,19 @@ const colours = {
 function refreshNotes() {
     editingNote = {}
     notesContainer.innerHTML = ""
-    for (const [id, object] of Object.entries(notes).reverse()) {
+    for (const id of notesOrder) {
         const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
         noteDiv.id = id
-        noteDiv.style.backgroundColor = `${colours[object.colour]}`
+        noteDiv.style.backgroundColor = `${colours[notes[id].colour]}`
         
         const noteH2 = document.createElement("h2")
-        noteH2.textContent = object.title
+        noteH2.textContent = notes[id].title
         noteDiv.appendChild(noteH2)
 
         const noteP = document.createElement("p")
         noteP.style.whiteSpace = "pre-line"
-        noteP.textContent = object.content
+        noteP.textContent = notes[id].content
         noteDiv.appendChild(noteP)
 
         const noteEditBtn = document.createElement("button")
@@ -97,6 +99,7 @@ function refreshNotes() {
         notesContainer.appendChild(noteDiv)
     }
     localStorage.setItem("notes", JSON.stringify(notes))
+    localStorage.setItem("order", JSON.stringify(notesOrder))
 }
 
 function updateEditingNote(element) {
@@ -147,14 +150,29 @@ function viewNoteMetadata(element) {
     metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id], null, " ")
 }
 
+function moveNoteUp(element) {
+    const indexOfNoteId = notesOrder.indexOf(element.parentElement.id)
+    if (notesOrder.indexOf(element.parentElement.id) === 0) {
+        console.log("Cannot move note up")
+        return
+    }
+    notesArray[indexOfNoteId-1] = notesArray.splice(indexOfNoteId, 1, notesArray[indexOfNoteId-1])[0]
+
+    refreshNotes()
+
+}
+
 function duplicateNote(element) {
-    notes[Date.now()] = {
+    const noteId = Date.now()
+    notes[noteId] = {
         title: notes[element.parentElement.id].title,
         content: notes[element.parentElement.id].content,
         colour: notes[element.parentElement.id].colour,
         created: new Date().toISOString(),
         modified: new Date().toISOString()
     }
+
+    notesOrder.unshift(noteId)
 
     refreshNotes()
 }
@@ -172,6 +190,7 @@ function editNote(element) {
 function deleteNote(element) {
     updateNoteContainer.hidden = true
     delete notes[element.parentElement.id]
+    notesOrder.splice(notesOrder.indexOf(element.parentElement.id),1)
     refreshNotes()
 }
 
@@ -184,7 +203,9 @@ function updateNote(mode, editingNote) {
             created: new Date().toISOString(),
             modified: new Date().toISOString()
         }
-        notes[Date.now()] = newNoteObject
+        const noteId = Date.now()
+        notes[noteId] = newNoteObject
+        notesOrder.unshift(noteId)
     } else if (mode==="edit") {
         const updatedNoteObject = {
             title: noteTitleInput.value,
