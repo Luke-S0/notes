@@ -321,5 +321,7 @@ deletionModalConfirmBtn.addEventListener("click", () => {
 
 window.addEventListener("error", (e) => {
     uncaughtErrorContainer.hidden = false;
-    uncaughtErrorMsg.textContent = e.error
+    uncaughtErrorMsg.textContent = e.error;
+    addNotesBtn.hidden = true;
+    notesContainer.hidden = true;
 })
