@@ -13,7 +13,7 @@ if (!config.theme) {
     config.theme = "dark"
 }
 
-if (theme === "light") {
+if (config.theme === "light") {
     document.body.classList.add("light-theme")
 }
 else {
