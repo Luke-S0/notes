@@ -6,12 +6,12 @@
 body {
     background-color:#121212;
     color: #eee;
-    font-family: "Roboto", sans-serif;
+    font-family: "Roboto", "Noto Sans Symbols 2", sans-serif;
     
 }
 
 .displayed-note {
-    background-color: #222;
+    background-color: #212529;
     color: #eee;
     padding: 12px;
     border-radius: 12px;
@@ -20,7 +20,7 @@ body {
 }
 
 input, textarea {
-    background-color: #2d3942;
+    background-color: #343a40;
     color: #eee;
     border: none;
     margin:4px;
@@ -28,7 +28,7 @@ input, textarea {
 }
 
 .updateNoteContainer {
-    background-color: #252f36;
+    background-color: #212529;
     color: #eee;
     padding: 12px;
     border-radius: 12px;
@@ -39,7 +39,7 @@ input, textarea {
 .button, select {
     border: none;
     border-radius: 12px;
-    background-color: #2d3942;
+    background-color: #343a40;
     color: #eee;
     padding: 12px;
     display: inline-block;
@@ -60,9 +60,9 @@ button:hover {
 
 
 .mobile-button {
-    border: 2px solid #435462;
+    border: 2px solid #464d55;
     border-radius: 12px;
-    background-color: #2d3942;
+    background-color: #343a40;
     color: #eee;
     padding: 12px;
     display: inline-block;
@@ -73,9 +73,9 @@ button:hover {
 }
 
 .menu-button {
-    border: 2px solid #435462;
+    border: 2px solid #464d55;
     border-radius: 12px;
-    background-color: #3c4c58;
+    background-color: #343a40;
     color: #eee;
     padding: 12px;
     display: inline-block;

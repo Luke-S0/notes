@@ -107,7 +107,7 @@ function refreshNotes() {
         noteUpBtn.addEventListener("click", () => {
             moveNoteUp(noteUpBtn)
         })
-        noteUpBtn.textContent = "🡅"
+        noteUpBtn.textContent = "▲"
         noteDiv.appendChild(noteUpBtn)
 
         const noteDownBtn = document.createElement("button")
@@ -115,7 +115,7 @@ function refreshNotes() {
         noteDownBtn.addEventListener("click", () => {
             moveNoteDown(noteDownBtn)
         })
-        noteDownBtn.textContent = "🡇"
+        noteDownBtn.textContent = "▼"
         noteDiv.appendChild(noteDownBtn)
         
         notesContainer.appendChild(noteDiv)
