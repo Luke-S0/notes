@@ -53,7 +53,7 @@ else throw new Error("View mode must be 'true' or 'false'.")
 
 // temporary variables
 let elementOfNoteToDelete = "";
-let elementOfNoteToMove = ""
+let noteMoveId = 0;
 let editingNote = {}
 
 function createNoteContainer(id) {
@@ -81,7 +81,7 @@ function createNoteContainer(id) {
         noteMoveBtn.addEventListener("click", () => {
             callMoveNoteModal(noteMoveBtn)
         })
-        noteMoveBtn.textContent = "🡙"
+        noteMoveBtn.textContent = "▲▼"
         noteDiv.appendChild(noteMoveBtn)
 
         const noteEditBtn = document.createElement("button")
@@ -132,7 +132,7 @@ function refreshNotes() {
 }
 
 function callMoveNoteModal(element) {
-    elementOfNoteToMove = element
+    noteMoveId = Number(element.parentElement.id)
     moveNoteModal.showModal()
 }
 
@@ -145,7 +145,7 @@ function callNoteMetadataModal(element) {
 }
 
 function moveNote(element, direction) {
-    const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
+    const indexOfNoteId = notesOrder.indexOf(noteMoveId)
     if (direction === "down") {
         if (indexOfNoteId === notesOrder.length-1) {
             console.log("Cannot move note down")
@@ -164,6 +164,8 @@ function moveNote(element, direction) {
             refreshNotes()
         }
     }
+
+    noteMoveId = 0
 }
 
 function duplicateNote(element) {
