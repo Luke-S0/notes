@@ -169,11 +169,11 @@ function moveNote(direction) {
     }
     else if (direction === "top") {
         notesOrder.splice(indexOfNoteId, 1)
-        notesOrder.unshift(noteDeleteId)
+        notesOrder.unshift(noteMoveId)
     }
     else if (direction === "bottom") {
         notesOrder.splice(indexOfNoteId, 1)
-        notesOrder.push(noteDeleteId)
+        notesOrder.push(noteMoveId)
     }
 
     noteMoveId = 0
