@@ -1,4 +1,3 @@
-
 const addNotesBtn = document.getElementById("add-note")
 const updateNoteContainer = document.getElementById("add-edit-note-container")
 const noteContentInput = document.getElementById("content")
@@ -23,10 +22,15 @@ const uncaughtErrorContainer = document.getElementById("uncaught-error-container
 const uncaughtErrorMsg = document.getElementById("uncaught-error-msg")
 const toggleMode = document.getElementById("toggle-mode")
 
+window.addEventListener("error", (e) => {
+    uncaughtErrorContainer.hidden = false;
+    uncaughtErrorMsg.textContent = e.error;
+    addNotesBtn.hidden = true;
+    notesContainer.hidden = true;
+})
+
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let editingNote = {}
-
-let elementOfNoteToDelete = "";
 
 let notesOrder = JSON.parse(localStorage.getItem("order")) || []
 if (notesOrder.length === 0) {
@@ -41,99 +45,139 @@ else if (viewMode === "false") viewMode = false
 else if (viewMode === null) viewMode = false
 else throw new Error("View mode must be 'true' or 'false'.")
 
+let elementOfNoteToDelete = "";
+
+function createNoteContainer(id) {
+    const noteDiv = document.createElement("div")
+    noteDiv.classList.add("displayed-note")
+    noteDiv.classList.add(notes[id].colour)
+    noteDiv.id = id
+    
+    
+    const noteH2 = document.createElement("h2")
+    noteH2.textContent = notes[id].title
+    noteDiv.appendChild(noteH2)
+
+    const noteP = document.createElement("p")
+    noteP.style.whiteSpace = "pre-line"
+    noteP.textContent = notes[id].content
+    noteDiv.appendChild(noteP)
+    
+    if (!viewMode) {
+        const noteUpBtn = document.createElement("button")
+        noteUpBtn.classList.add("button")
+        noteUpBtn.addEventListener("click", () => {
+            moveNote(noteUpBtn, "up")
+        })
+        noteUpBtn.textContent = "▲"
+        noteDiv.appendChild(noteUpBtn)
+
+        const noteDownBtn = document.createElement("button")
+        noteDownBtn.classList.add("button")
+        noteDownBtn.addEventListener("click", () => {
+            moveNote(noteDownBtn, "down")
+        })
+        noteDownBtn.textContent = "▼"
+        noteDiv.appendChild(noteDownBtn)
+
+        const noteEditBtn = document.createElement("button")
+        noteEditBtn.classList.add("button")
+        noteEditBtn.addEventListener("click", () => {
+            editNote(noteEditBtn)
+        })
+        noteEditBtn.textContent = "Edit"
+        noteDiv.appendChild(noteEditBtn)
+
+        const noteDeleteBtn = document.createElement("button")
+        noteDeleteBtn.classList.add("button")
+        noteDeleteBtn.addEventListener("click", () => {
+            callNoteDeletionModal(noteDeleteBtn)
+        })
+        noteDeleteBtn.textContent = "Delete"
+        noteDiv.appendChild(noteDeleteBtn)
+
+        const noteDuplicateBtn = document.createElement("button")
+        noteDuplicateBtn.classList.add("button")
+        noteDuplicateBtn.addEventListener("click", () => {
+            duplicateNote(noteDuplicateBtn)
+        })
+        noteDuplicateBtn.textContent = "Copy"
+        noteDiv.appendChild(noteDuplicateBtn)
+
+        const noteMetadataBtn = document.createElement("button")
+        noteMetadataBtn.classList.add("button")
+        noteMetadataBtn.addEventListener("click", () => {
+            callNoteMetadataModal(noteMetadataBtn)
+        })
+        noteMetadataBtn.textContent = "Info"
+        noteDiv.appendChild(noteMetadataBtn)
+    }
+    
+    
+    notesContainer.appendChild(noteDiv)
+}
+
 function refreshNotes() {
     editingNote = {}
     notesContainer.innerHTML = ""
     for (const id of notesOrder) {
-        const noteDiv = document.createElement("div")
-        noteDiv.classList.add("displayed-note")
-        noteDiv.classList.add(notes[id].colour)
-        noteDiv.id = id
-        
-        
-        const noteH2 = document.createElement("h2")
-        noteH2.textContent = notes[id].title
-        noteDiv.appendChild(noteH2)
-
-        const noteP = document.createElement("p")
-        noteP.style.whiteSpace = "pre-line"
-        noteP.textContent = notes[id].content
-        noteDiv.appendChild(noteP)
-        
-        if (!viewMode) {
-            const noteUpBtn = document.createElement("button")
-            noteUpBtn.classList.add("button")
-            noteUpBtn.addEventListener("click", () => {
-                moveNoteUp(noteUpBtn)
-            })
-            noteUpBtn.textContent = "▲"
-            noteDiv.appendChild(noteUpBtn)
-
-            const noteDownBtn = document.createElement("button")
-            noteDownBtn.classList.add("button")
-            noteDownBtn.addEventListener("click", () => {
-                moveNoteDown(noteDownBtn)
-            })
-            noteDownBtn.textContent = "▼"
-            noteDiv.appendChild(noteDownBtn)
-
-            const noteEditBtn = document.createElement("button")
-            noteEditBtn.classList.add("button")
-            noteEditBtn.addEventListener("click", () => {
-                editNote(noteEditBtn)
-            })
-            noteEditBtn.textContent = "Edit"
-            noteDiv.appendChild(noteEditBtn)
-
-            const noteDeleteBtn = document.createElement("button")
-            noteDeleteBtn.classList.add("button")
-            noteDeleteBtn.addEventListener("click", () => {
-                triggerDeletionModal(noteDeleteBtn)
-            })
-            noteDeleteBtn.textContent = "Delete"
-            noteDiv.appendChild(noteDeleteBtn)
-
-            const noteDuplicateBtn = document.createElement("button")
-            noteDuplicateBtn.classList.add("button")
-            noteDuplicateBtn.addEventListener("click", () => {
-                duplicateNote(noteDuplicateBtn)
-            })
-            noteDuplicateBtn.textContent = "Copy"
-            noteDiv.appendChild(noteDuplicateBtn)
-
-            const noteMetadataBtn = document.createElement("button")
-            noteMetadataBtn.classList.add("button")
-            noteMetadataBtn.addEventListener("click", () => {
-                viewNoteMetadata(noteMetadataBtn)
-            })
-            noteMetadataBtn.textContent = "Info"
-            noteDiv.appendChild(noteMetadataBtn)
-        }
-        
-        
-        notesContainer.appendChild(noteDiv)
+        createNoteContainer(id)
     }
     localStorage.setItem("notes", JSON.stringify(notes))
     localStorage.setItem("order", JSON.stringify(notesOrder))
 }
 
-function toggleViewMode() {
-    if (!viewMode) {
-        viewMode = true
-        localStorage.setItem("viewMode", "true")
-        hideUpdateNoteContainer()
-        addNotesBtn.hidden = true
-        toggleMode.textContent = "Toggle editing mode"
-        
+function callNoteMetadataModal(element) {
+    metadataModal.showModal()
+    metadataModalTitle.textContent = notes[element.parentElement.id].title
+    metadataModalDateC.textContent = notes[element.parentElement.id].created
+    metadataModalDateM.textContent = notes[element.parentElement.id].modified
+    metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id], null, " ")
+}
+
+function moveNote(element, direction) {
+    const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
+    if (direction === "down") {
+        if (indexOfNoteId === notesOrder.length-1) {
+            console.log("Cannot move note down")
+            return
+        } else {
+            notesOrder[indexOfNoteId+1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId+1])[0]
+            refreshNotes()
+        }
     }
-    else if (viewMode) {
-        viewMode = false
-        localStorage.setItem("viewMode", "false")
-        addNotesBtn.hidden = false
-        toggleMode.textContent = "Toggle view mode"
+    else if (direction === "up") {
+        if (indexOfNoteId === 0) {
+            console.log("Cannot move note up")
+            return
+        } else {
+            notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
+            refreshNotes()
+        }
     }
 }
-function updateEditingNote(element) {
+
+function duplicateNote(element) {
+    const noteId = Date.now()
+    notes[noteId] = {
+        title: notes[element.parentElement.id].title,
+        content: notes[element.parentElement.id].content,
+        colour: notes[element.parentElement.id].colour,
+        created: new Date().toISOString(),
+        modified: new Date().toISOString()
+    }
+
+    notesOrder.unshift(noteId)
+
+    refreshNotes()
+}
+
+function addNote() {
+    editingNote = {}
+    revealUpdateNoteContainer("Create a new note", "Add", false)
+}
+
+function editNote(element) {
     editingNote = {
         id: element.parentElement.id,
         title: notes[element.parentElement.id].title,
@@ -142,6 +186,22 @@ function updateEditingNote(element) {
         created: notes[element.parentElement.id].created,
         modified: notes[element.parentElement.id].modified
     }
+
+    revealUpdateNoteContainer(`Edit "${editingNote.title}"`, "Update", true)
+}
+
+function callNoteDeletionModal(element) {
+    elementOfNoteToDelete = element
+    deletionModal.showModal()
+    deletionModalTitle.textContent = notes[elementOfNoteToDelete.parentElement.id].title
+}
+
+function deleteNote(element) {
+    hideUpdateNoteContainer()
+    delete notes[element.parentElement.id]
+    notesOrder.splice(notesOrder.indexOf(Number(element.parentElement.id)),1)
+    refreshNotes()
+    elementOfNoteToDelete = ""
 }
 
 function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
@@ -153,7 +213,6 @@ function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
     updateNoteContainerHeader.textContent = heading
     submitUpdatedNoteBtn.textContent = buttonLabel
     submitNoteError.hidden = true
-    
 
     if (useEditingNote) {
         noteContentInput.value = editingNote.content
@@ -189,98 +248,24 @@ function checkUpdateNoteFields() {
     return true
 }
 
-function triggerDeletionModal(element) {
-    elementOfNoteToDelete = element
-    deletionModal.showModal()
-    deletionModalTitle.textContent = notes[elementOfNoteToDelete.parentElement.id].title
-    
-}
-
-function viewNoteMetadata(element) {
-    metadataModal.showModal()
-    metadataModalTitle.textContent = notes[element.parentElement.id].title
-    metadataModalDateC.textContent = notes[element.parentElement.id].created
-    metadataModalDateM.textContent = notes[element.parentElement.id].modified
-    metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id], null, " ")
-}
-
-function moveNoteUp(element) {
-    const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
-    if (indexOfNoteId === 0) {
-        console.log("Cannot move note up")
-        return
-    } else {
-        notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
-        refreshNotes()
-    }
-}
-
-function moveNoteDown(element) {
-    const indexOfNoteId = notesOrder.indexOf(Number(element.parentElement.id))
-    if (indexOfNoteId === notesOrder.length-1) {
-        console.log("Cannot move note down")
-        return
-    } else {
-        notesOrder[indexOfNoteId+1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId+1])[0]
-        refreshNotes()
-    }
-}
-
-function duplicateNote(element) {
-    const noteId = Date.now()
-    notes[noteId] = {
-        title: notes[element.parentElement.id].title,
-        content: notes[element.parentElement.id].content,
-        colour: notes[element.parentElement.id].colour,
-        created: new Date().toISOString(),
+function updateNote(mode) {
+    const updatedNoteObject = {
+        title: noteTitleInput.value,
+        content: noteContentInput.value,
+        colour: noteColourInput.value,
         modified: new Date().toISOString()
     }
 
-    notesOrder.unshift(noteId)
-
-    refreshNotes()
-}
-
-function addNote() {
-    editingNote = {}
-    revealUpdateNoteContainer("Create a new note", "Add", false)
-}
-
-function editNote(element) {
-    updateEditingNote(element)
-    revealUpdateNoteContainer(`Edit "${editingNote.title}"`, "Update", true)
-}
-
-function deleteNote(element) {
-    hideUpdateNoteContainer()
-    delete notes[element.parentElement.id]
-    notesOrder.splice(notesOrder.indexOf(Number(element.parentElement.id)),1)
-    refreshNotes()
-    elementOfNoteToDelete = ""
-}
-
-function updateNote(mode, editingNote) {
     if (mode==="add") {
-        const newNoteObject = {
-            title: noteTitleInput.value,
-            content: noteContentInput.value,
-            colour: noteColourInput.value,
-            created: new Date().toISOString(),
-            modified: new Date().toISOString()
-        }
+        updatedNoteObject.created = new Date().toISOString()
         const noteId = Date.now()
-        notes[noteId] = newNoteObject
+        notes[noteId] = updatedNoteObject
         notesOrder.unshift(noteId)
     } else if (mode==="edit") {
-        const updatedNoteObject = {
-            title: noteTitleInput.value,
-            content: noteContentInput.value,
-            colour: noteColourInput.value,
-            created: editingNote.created,
-            modified: new Date().toISOString()
-        }
+        updatedNoteObject.created = editingNote.created
         notes[editingNote.id] = updatedNoteObject
     }
+
     refreshNotes()
     hideUpdateNoteContainer()
 }
@@ -292,7 +277,7 @@ submitUpdatedNoteBtn.addEventListener("click", () => {
         if (Object.keys(editingNote).length === 0) {
             updateNote("add")
         } else {
-            updateNote("edit", editingNote)
+            updateNote("edit")
         }
     }
 })
@@ -315,8 +300,6 @@ dismissUpdatedNoteBtn.addEventListener("click", () => {
     hideUpdateNoteContainer()
 })
 
-
-
 metadataModalDismissBtn.addEventListener("click", () => {
     metadataModal.close()
 })
@@ -324,19 +307,27 @@ metadataModalDismissBtn.addEventListener("click", () => {
 deletionModalCancelBtn.addEventListener("click", () => {
     deletionModal.close()
 })
+
 deletionModalConfirmBtn.addEventListener("click", () => {
     deleteNote(elementOfNoteToDelete)
     deletionModal.close()
 })
 
-window.addEventListener("error", (e) => {
-    uncaughtErrorContainer.hidden = false;
-    uncaughtErrorMsg.textContent = e.error;
-    addNotesBtn.hidden = true;
-    notesContainer.hidden = true;
-})
 
 toggleMode.addEventListener("click", () => {
-    toggleViewMode()
+    if (!viewMode) {
+        viewMode = true
+        localStorage.setItem("viewMode", "true")
+        hideUpdateNoteContainer()
+        addNotesBtn.hidden = true
+        toggleMode.textContent = "Toggle editing mode"
+        
+    }
+    else if (viewMode) {
+        viewMode = false
+        localStorage.setItem("viewMode", "false")
+        addNotesBtn.hidden = false
+        toggleMode.textContent = "Toggle view mode"
+    }
     refreshNotes()
 })
