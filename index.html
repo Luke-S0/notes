@@ -45,6 +45,12 @@ title: Tasks App
     <p>No notes yet :(</p>
 </div>
 
+<dialog id="add-note-dialog">
+    <h2>Add note</h2>
+    <button id="add-blank-note" class="button">Add blank note</button>
+    <hr>
+    <div id="templates-container"></div>
+</dialog>
 <dialog id="confirm-deletion">
     <h2>Delete <span id="delete-note-container-note-title"></span>?</h2>
     <p>This cannot be undone.</p>
@@ -55,13 +61,13 @@ title: Tasks App
 <dialog id="move-note-dialog">
     <h2>Move <span id="move-note-container-note-title"></span></h2>
     <h4>Move up</h4>
-    <button id="move-note-top" class="button" style="width:100%;margin-bottom: 12px;">▲ Move note to top</button>
-    <button id="move-note-up" class="button" style="width:100%;margin-bottom: 12px;">▲ Move note up</button>
+    <button id="move-note-top" class="button">▲ Move note to top</button>
+    <button id="move-note-up" class="button">▲ Move note up</button>
     <h4>Move down</h4>
-    <button id="move-note-bottom" class="button" style="width:100%;margin-bottom: 12px;">▼ Move note to bottom</button>
-    <button id="move-note-down" class="button" style="width:100%;margin-bottom: 12px;">▼ Move note down</button>
+    <button id="move-note-bottom" class="button">▼ Move note to bottom</button>
+    <button id="move-note-down" class="button">▼ Move note down</button>
     <hr>
-    <button id="move-note-cancel" class="button" style="width:100%;margin-bottom: 12px;">Cancel</button>
+    <button id="move-note-cancel" class="button">Cancel</button>
 </dialog>
 
 <dialog id="note-metadata">

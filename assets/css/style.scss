@@ -23,6 +23,11 @@ body {
          }
     }
 
+    dialog .button {
+        width:100%;
+        margin-bottom: 12px;
+    }
+
     .mobile-button, .menu-button {
         padding: 12px;
         display: inline-block;

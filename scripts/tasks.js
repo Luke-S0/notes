@@ -1,4 +1,7 @@
 const addNotesBtn = document.getElementById("add-note")
+const addNotesModal = document.getElementById("add-note-dialog")
+const addNotesTemplatesContainer = document.getElementById("templates-container")
+const addBlankNoteBtn = document.getElementById("add-blank-note")
 const updateNoteContainer = document.getElementById("add-edit-note-container")
 const noteContentInput = document.getElementById("content")
 const noteTitleInput = document.getElementById("title")
@@ -54,6 +57,27 @@ if (viewMode === "true") viewMode = true
 else if (viewMode === "false") viewMode = false
 else if (viewMode === null) viewMode = false
 else throw new Error("View mode must be 'true' or 'false'.")
+
+let templates = {
+    100: {
+        uiName: "Capture thought",
+        title: "[THOUGHT] ",
+        content: "",
+        color: "blue"
+    },
+    101: {
+        uiName: "To-do",
+        title: "[TODO] ",
+        content: "",
+        color: "orange"
+    },
+    102: {
+        uiName: "Quote",
+        title: "[QUOTE] ",
+        content: "",
+        color: "violet"
+    }
+}
 
 // temporary variables
 let noteDeleteId = 0;
@@ -197,7 +221,21 @@ function duplicateNote(element) {
 
 function addNote() {
     editingNote = {}
-    revealUpdateNoteContainer("Create a new note", "Add", false)
+    addNotesModal.showModal()
+    addNotesTemplatesContainer.innerHTML = ""
+    for (const [id, template] of Object.entries(templates)) {
+        const templateBtn = document.createElement("button")
+        templateBtn.classList.add("button")
+        templateBtn.id = id
+        templateBtn.textContent = template.title
+
+        templateBtn.addEventListener("click", () => {
+            revealUpdateNoteContainer("Create a new note", "Add", false, id)
+        })
+
+        addNotesTemplatesContainer.appendChild(templateBtn)
+
+    }
 }
 
 function editNote(element) {
@@ -227,7 +265,7 @@ function deleteNote() {
     noteDeleteId = 0
 }
 
-function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
+function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false, id) {
     updateNoteContainer.hidden = false
     notesContainer.inert = true
     notesContainer.style.opacity = 0.3
@@ -237,14 +275,20 @@ function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
     submitUpdatedNoteBtn.textContent = buttonLabel
     submitNoteError.hidden = true
 
-    if (useEditingNote) {
-        noteContentInput.value = editingNote.content
-        noteTitleInput.value = editingNote.title
-        noteColourInput.value = editingNote.colour
-    } else{
-        noteContentInput.value = ""
-        noteTitleInput.value = ""
-        noteColourInput.value = config.defaultNewNoteColour
+    if (id===undefined) {
+        if (useEditingNote) {
+            noteContentInput.value = editingNote.content
+            noteTitleInput.value = editingNote.title
+            noteColourInput.value = editingNote.colour
+        } else{
+            noteContentInput.value = ""
+            noteTitleInput.value = ""
+            noteColourInput.value = config.defaultNewNoteColour
+        }
+    } else {
+        noteContentInput.value = templates[id].content
+        noteTitleInput.value = templates[id].title
+        noteColourInput.value = templates[id].colour
     }
 }
 
@@ -294,6 +338,10 @@ function updateNote(mode) {
 }
 
 addNotesBtn.addEventListener("click", addNote)
+
+addBlankNoteBtn.addEventListener("click", () => {
+    revealUpdateNoteContainer("Create a new note", "Add")
+})
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
     if (checkUpdateNoteFields()) {
