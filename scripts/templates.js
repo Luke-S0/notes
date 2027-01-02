@@ -3,6 +3,7 @@ const updateNoteContainer = document.getElementById("add-edit-note-container")
 const noteContentInput = document.getElementById("content")
 const noteTitleInput = document.getElementById("title")
 const noteColourInput = document.getElementById("colour")
+const templateNameInput = document.getElementById("template-name")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
 const submitNoteError = document.getElementById("submit-note-error")
 const dismissUpdatedNoteBtn = document.getElementById("dismiss-update-container")
@@ -165,6 +166,7 @@ function checkUpdateNoteFields() {
 
 function updateNote(mode) {
     const updatedNoteObject = {
+        uiName: templateNameInput.value,
         title: noteTitleInput.value,
         content: noteContentInput.value,
         colour: noteColourInput.value,
