@@ -2,6 +2,7 @@ const addNotesBtn = document.getElementById("add-note")
 const addNotesModal = document.getElementById("add-note-dialog")
 const addNotesTemplatesContainer = document.getElementById("templates-container")
 const addBlankNoteBtn = document.getElementById("add-blank-note")
+const addNoteCancelBtn = document.getElementById("add-note-cancel")
 const updateNoteContainer = document.getElementById("add-edit-note-container")
 const noteContentInput = document.getElementById("content")
 const noteTitleInput = document.getElementById("title")
@@ -227,10 +228,11 @@ function addNote() {
         const templateBtn = document.createElement("button")
         templateBtn.classList.add("button")
         templateBtn.id = id
-        templateBtn.textContent = template.title
+        templateBtn.textContent = template.uiName
 
         templateBtn.addEventListener("click", () => {
             revealUpdateNoteContainer("Create a new note", "Add", false, id)
+            addNotesModal.close()
         })
 
         addNotesTemplatesContainer.appendChild(templateBtn)
@@ -341,6 +343,10 @@ addNotesBtn.addEventListener("click", addNote)
 
 addBlankNoteBtn.addEventListener("click", () => {
     revealUpdateNoteContainer("Create a new note", "Add")
+})
+
+addNoteCancelBtn.addEventListener("click", () => {
+    addNotesModal.close()
 })
 
 submitUpdatedNoteBtn.addEventListener("click", () => {
