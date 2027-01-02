@@ -1,13 +1,13 @@
 const addNotesBtn = document.getElementById("add-note")
 const updateNoteContainer = document.getElementById("add-edit-note-container")
-const noteContentInput = document.getElementById("content")
-const noteTitleInput = document.getElementById("title")
-const noteColourInput = document.getElementById("colour")
+const templateContentInput = document.getElementById("content")
+const templateTitleInput = document.getElementById("title")
+const templateColourInput = document.getElementById("colour")
 const templateNameInput = document.getElementById("template-name")
 const submitUpdatedNoteBtn = document.getElementById("submit-note")
 const submitNoteError = document.getElementById("submit-note-error")
 const dismissUpdatedNoteBtn = document.getElementById("dismiss-update-container")
-const notesContainer = document.getElementById("notes-container")
+const templatesContainer = document.getElementById("notes-container")
 const updateNoteContainerHeader = document.getElementById("update-contaniner-heading")
 const deletionModal = document.getElementById("confirm-deletion")
 const deletionModalTitle = document.getElementById("delete-note-container-note-title")
@@ -20,52 +20,52 @@ window.addEventListener("error", (e) => {
     uncaughtErrorContainer.hidden = false;
     uncaughtErrorMsg.textContent = e.error;
     addNotesBtn.hidden = true;
-    notesContainer.hidden = true;
+    templatesContainer.hidden = true;
 })
 
 let templates = JSON.parse(localStorage.getItem("templates")) || {}
 
 // temporary variables
-let noteDeleteId = 0;
+let templateDeleteId = 0;
 let editingNote = {}
 
 function createNoteContainer(id) {
-    const noteDiv = document.createElement("div")
-    noteDiv.classList.add("displayed-note")
-    noteDiv.classList.add(templates[id].colour)
-    noteDiv.id = id
+    const templateDiv = document.createElement("div")
+    templateDiv.classList.add("displayed-note")
+    templateDiv.classList.add(templates[id].colour)
+    templateDiv.id = id
     
-    const noteH2 = document.createElement("h2")
-    noteH2.textContent = templates[id].title
-    noteDiv.appendChild(noteH2)
+    const templateH2 = document.createElement("h2")
+    templateH2.textContent = templates[id].title
+    templateDiv.appendChild(templateH2)
 
-    const noteP = document.createElement("p")
-    noteP.style.whiteSpace = "pre-line"
-    noteP.textContent = templates[id].content
-    noteDiv.appendChild(noteP)
+    const templateP = document.createElement("p")
+    templateP.style.whiteSpace = "pre-line"
+    templateP.textContent = templates[id].content
+    templateDiv.appendChild(templateP)
     
-    const noteEditBtn = document.createElement("button")
-    noteEditBtn.classList.add("button")
-    noteEditBtn.addEventListener("click", () => {
-        editNote(noteEditBtn)
+    const templateEditBtn = document.createElement("button")
+    templateEditBtn.classList.add("button")
+    templateEditBtn.addEventListener("click", () => {
+        editNote(templateEditBtn)
     })
-    noteEditBtn.textContent = "Edit"
-    noteDiv.appendChild(noteEditBtn)
+    templateEditBtn.textContent = "Edit"
+    templateDiv.appendChild(templateEditBtn)
 
-    const noteDeleteBtn = document.createElement("button")
-    noteDeleteBtn.classList.add("button")
-    noteDeleteBtn.addEventListener("click", () => {
-        callNoteDeletionModal(noteDeleteBtn)
+    const templateDeleteBtn = document.createElement("button")
+    templateDeleteBtn.classList.add("button")
+    templateDeleteBtn.addEventListener("click", () => {
+        callNoteDeletionModal(templateDeleteBtn)
     })
-    noteDeleteBtn.textContent = "Delete"
-    noteDiv.appendChild(noteDeleteBtn)
+    templateDeleteBtn.textContent = "Delete"
+    templateDiv.appendChild(templateDeleteBtn)
     
-    notesContainer.appendChild(noteDiv)
+    templatesContainer.appendChild(templateDiv)
 }
 
 function refreshNotes() {
     editingNote = {}
-    notesContainer.innerHTML = ""
+    templatesContainer.innerHTML = ""
     for (const id of Object.keys(templates)) {
         createNoteContainer(id)
     }
@@ -89,22 +89,22 @@ function editNote(element) {
 }
 
 function callNoteDeletionModal(element) {
-    noteDeleteId = Number(element.parentElement.id)
+    templateDeleteId = Number(element.parentElement.id)
     deletionModal.showModal()
-    deletionModalTitle.textContent = templates[noteDeleteId].title
+    deletionModalTitle.textContent = templates[templateDeleteId].title
 }
 
 function deleteNote() {
     hideUpdateNoteContainer()
-    delete templates[noteDeleteId]
+    delete templates[templateDeleteId]
     refreshNotes()
-    noteDeleteId = 0
+    templateDeleteId = 0
 }
 
 function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false, id) {
     updateNoteContainer.hidden = false
-    notesContainer.inert = true
-    notesContainer.style.opacity = 0.3
+    templatesContainer.inert = true
+    templatesContainer.style.opacity = 0.3
     addNotesBtn.hidden = true
     dismissUpdatedNoteBtn.hidden = false
     updateNoteContainerHeader.textContent = heading
@@ -112,33 +112,33 @@ function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false, i
     submitNoteError.hidden = true
 
    if (useEditingNote) {
-        noteContentInput.value = editingNote.content
-        noteTitleInput.value = editingNote.title
-        noteColourInput.value = editingNote.colour
+        templateContentInput.value = editingNote.content
+        templateTitleInput.value = editingNote.title
+        templateColourInput.value = editingNote.colour
     } else{
-        noteContentInput.value = ""
-        noteTitleInput.value = ""
-        noteColourInput.value = config.defaultNewNoteColour
+        templateContentInput.value = ""
+        templateTitleInput.value = ""
+        templateColourInput.value = config.defaultNewNoteColour
     }
 }
 
 function hideUpdateNoteContainer() {
     updateNoteContainer.hidden = true
-    notesContainer.inert = false
-    notesContainer.style.opacity = 1
+    templatesContainer.inert = false
+    templatesContainer.style.opacity = 1
     addNotesBtn.hidden = false
     dismissUpdatedNoteBtn.hidden = true
 }
 
 function checkUpdateNoteFields() {
-    if (noteTitleInput.value === "") {
+    if (templateNameInput.value === "") {
         submitNoteError.hidden = false
-        submitNoteError.textContent = "Title cannot be empty."
+        submitNoteError.textContent = "Name cannot be empty."
         return false
     }
-    if (noteContentInput.value === "") {
+    if (templateTitleInput.value === "") {
         submitNoteError.hidden = false
-        submitNoteError.textContent = "Content cannot be empty"
+        submitNoteError.textContent = "Title cannot be empty"
         return false
     }
 
@@ -148,14 +148,14 @@ function checkUpdateNoteFields() {
 function updateNote(mode) {
     const updatedNoteObject = {
         uiName: templateNameInput.value,
-        title: noteTitleInput.value,
-        content: noteContentInput.value,
-        colour: noteColourInput.value,
+        title: templateTitleInput.value,
+        content: templateContentInput.value,
+        colour: templateColourInput.value,
     }
 
     if (mode==="add") {
-        const noteId = Date.now()
-        templates[noteId] = updatedNoteObject
+        const templateId = Date.now()
+        templates[templateId] = updatedNoteObject
     } else if (mode==="edit") {
         templates[editingNote.id] = updatedNoteObject
     }
@@ -190,6 +190,6 @@ deletionModalCancelBtn.addEventListener("click", () => {
 })
 
 deletionModalConfirmBtn.addEventListener("click", () => {
-    deleteNote(noteDeleteId)
+    deleteNote()
     deletionModal.close()
 })

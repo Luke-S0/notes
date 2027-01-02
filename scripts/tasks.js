@@ -368,7 +368,7 @@ deletionModalCancelBtn.addEventListener("click", () => {
 })
 
 deletionModalConfirmBtn.addEventListener("click", () => {
-    deleteNote(noteDeleteId)
+    deleteNote()
     deletionModal.close()
 })
 
