@@ -117,22 +117,18 @@ function refreshNotes() {
     localStorage.setItem("order", JSON.stringify(notesOrder))
 }
 
-function toggleViewMode(toggle=true) {
+function toggleViewMode() {
     if (!viewMode) {
-        if (toggle) {
-            viewMode = true
-            localStorage.setItem("viewMode", "true")
-        }
+        viewMode = true
+        localStorage.setItem("viewMode", "true")
         hideUpdateNoteContainer()
         addNotesBtn.hidden = true
         toggleMode.textContent = "Toggle editing mode"
         
     }
     else if (viewMode) {
-        if (toggle) {
-            viewMode = false
-            localStorage.setItem("viewMode", "false")
-        }
+        viewMode = false
+        localStorage.setItem("viewMode", "false")
         addNotesBtn.hidden = false
         toggleMode.textContent = "Toggle view mode"
     }
@@ -303,7 +299,14 @@ submitUpdatedNoteBtn.addEventListener("click", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
     // if view mode enabled in local storage
-    toggleViewMode(false)
+    if (viewMode) {
+        hideUpdateNoteContainer()
+        addNotesBtn.hidden = true
+        toggleMode.textContent = "Toggle editing mode"
+    } else if (!viewMode) {
+        addNotesBtn.hidden = false
+        toggleMode.textContent = "Toggle view mode"
+    }
     refreshNotes()
 })
 
