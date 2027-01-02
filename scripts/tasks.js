@@ -21,10 +21,13 @@ const metadataModalJSON = document.getElementById("json-for-note")
 const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
 const uncaughtErrorContainer = document.getElementById("uncaught-error-container")
 const uncaughtErrorMsg = document.getElementById("uncaught-error-msg")
+const toggleMode = document.getElementById("toggle-mode")
 
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let editingNote = {}
+
 let elementOfNoteToDelete = "";
+let viewMode = false;
 
 let notesOrder = JSON.parse(localStorage.getItem("order")) || []
 if (notesOrder.length === 0) {
@@ -52,54 +55,55 @@ function refreshNotes() {
         noteP.textContent = notes[id].content
         noteDiv.appendChild(noteP)
         
-        const noteUpBtn = document.createElement("button")
-        noteUpBtn.classList.add("button")
-        noteUpBtn.addEventListener("click", () => {
-            moveNoteUp(noteUpBtn)
-        })
-        noteUpBtn.textContent = "▲"
-        noteDiv.appendChild(noteUpBtn)
+        if (!viewMode) {
+            const noteUpBtn = document.createElement("button")
+            noteUpBtn.classList.add("button")
+            noteUpBtn.addEventListener("click", () => {
+                moveNoteUp(noteUpBtn)
+            })
+            noteUpBtn.textContent = "▲"
+            noteDiv.appendChild(noteUpBtn)
 
-        const noteDownBtn = document.createElement("button")
-        noteDownBtn.classList.add("button")
-        noteDownBtn.addEventListener("click", () => {
-            moveNoteDown(noteDownBtn)
-        })
-        noteDownBtn.textContent = "▼"
-        noteDiv.appendChild(noteDownBtn)
+            const noteDownBtn = document.createElement("button")
+            noteDownBtn.classList.add("button")
+            noteDownBtn.addEventListener("click", () => {
+                moveNoteDown(noteDownBtn)
+            })
+            noteDownBtn.textContent = "▼"
+            noteDiv.appendChild(noteDownBtn)
 
-        const noteEditBtn = document.createElement("button")
-        noteEditBtn.classList.add("button")
-        noteEditBtn.addEventListener("click", () => {
-            editNote(noteEditBtn)
-        })
-        noteEditBtn.textContent = "Edit"
-        noteDiv.appendChild(noteEditBtn)
+            const noteEditBtn = document.createElement("button")
+            noteEditBtn.classList.add("button")
+            noteEditBtn.addEventListener("click", () => {
+                editNote(noteEditBtn)
+            })
+            noteEditBtn.textContent = "Edit"
+            noteDiv.appendChild(noteEditBtn)
 
-        const noteDeleteBtn = document.createElement("button")
-        noteDeleteBtn.classList.add("button")
-        noteDeleteBtn.addEventListener("click", () => {
-            triggerDeletionModal(noteDeleteBtn)
-        })
-        noteDeleteBtn.textContent = "Delete"
-        noteDiv.appendChild(noteDeleteBtn)
+            const noteDeleteBtn = document.createElement("button")
+            noteDeleteBtn.classList.add("button")
+            noteDeleteBtn.addEventListener("click", () => {
+                triggerDeletionModal(noteDeleteBtn)
+            })
+            noteDeleteBtn.textContent = "Delete"
+            noteDiv.appendChild(noteDeleteBtn)
 
-        const noteDuplicateBtn = document.createElement("button")
-        noteDuplicateBtn.classList.add("button")
-        noteDuplicateBtn.addEventListener("click", () => {
-            duplicateNote(noteDuplicateBtn)
-        })
-        noteDuplicateBtn.textContent = "Copy"
-        noteDiv.appendChild(noteDuplicateBtn)
+            const noteDuplicateBtn = document.createElement("button")
+            noteDuplicateBtn.classList.add("button")
+            noteDuplicateBtn.addEventListener("click", () => {
+                duplicateNote(noteDuplicateBtn)
+            })
+            noteDuplicateBtn.textContent = "Copy"
+            noteDiv.appendChild(noteDuplicateBtn)
 
-        const noteMetadataBtn = document.createElement("button")
-        noteMetadataBtn.classList.add("button")
-        noteMetadataBtn.addEventListener("click", () => {
-            viewNoteMetadata(noteMetadataBtn)
-        })
-        noteMetadataBtn.textContent = "Info"
-        noteDiv.appendChild(noteMetadataBtn)
-
+            const noteMetadataBtn = document.createElement("button")
+            noteMetadataBtn.classList.add("button")
+            noteMetadataBtn.addEventListener("click", () => {
+                viewNoteMetadata(noteMetadataBtn)
+            })
+            noteMetadataBtn.textContent = "Info"
+            noteDiv.appendChild(noteMetadataBtn)
+        }
         
         
         notesContainer.appendChild(noteDiv)
@@ -300,4 +304,19 @@ window.addEventListener("error", (e) => {
     uncaughtErrorMsg.textContent = e.error;
     addNotesBtn.hidden = true;
     notesContainer.hidden = true;
+})
+
+toggleMode.addEventListener("click", () => {
+    if (!viewMode) {
+        viewMode = true
+        updateNoteContainer.hidden = true
+        addNotesBtn.hidden = true
+        dismissUpdatedNoteBtn.hidden = true
+        toggleMode.textContent = "Toggle editing mode"
+    }
+    else if (viewMode) {
+        viewMode = false
+        addNotesBtn.hidden = false
+        toggleMode.textContent = "Toggle view mode"
+    }
 })
