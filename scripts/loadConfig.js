@@ -17,6 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (config.theme === "light") {
         document.body.classList.add("light-theme")
     }
+    else if (config.theme === "hclight") {
+        document.body.classList.add("hc-light-theme")
+    } 
     else {
         document.body.classList.add("dark-theme")
     }
