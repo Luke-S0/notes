@@ -64,19 +64,19 @@ let templates = {
         uiName: "Capture thought",
         title: "[THOUGHT] ",
         content: "",
-        color: "blue"
+        colour: "blue"
     },
     101: {
         uiName: "To-do",
         title: "[TODO] ",
         content: "",
-        color: "orange"
+        colour: "orange"
     },
     102: {
         uiName: "Quote",
         title: "[QUOTE] ",
         content: "",
-        color: "violet"
+        colour: "violet"
     }
 }
 
