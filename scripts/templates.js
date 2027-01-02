@@ -23,7 +23,7 @@ window.addEventListener("error", (e) => {
     notesContainer.hidden = true;
 })
 
-let templates = localStorage.getItem("templates") || {}
+let templates = JSON.parse(localStorage.getItem("templates")) || {}
 
 // temporary variables
 let noteDeleteId = 0;
