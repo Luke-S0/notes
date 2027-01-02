@@ -59,14 +59,6 @@ function createNoteContainer(id) {
     })
     noteDeleteBtn.textContent = "Delete"
     noteDiv.appendChild(noteDeleteBtn)
-
-    const noteDuplicateBtn = document.createElement("button")
-    noteDuplicateBtn.classList.add("button")
-    noteDuplicateBtn.addEventListener("click", () => {
-        duplicateNote(noteDuplicateBtn)
-    })
-    noteDuplicateBtn.textContent = "Copy"
-    noteDiv.appendChild(noteDuplicateBtn)
     
     notesContainer.appendChild(noteDiv)
 }
@@ -78,17 +70,6 @@ function refreshNotes() {
         createNoteContainer(id)
     }
     localStorage.setItem("templates", JSON.stringify(templates))
-}
-
-function duplicateNote(element) {
-    const id = Date.now()
-    templates[id] = {
-        title: templates[element.parentElement.id].title,
-        content: templates[element.parentElement.id].content,
-        colour: templates[element.parentElement.id].colour,
-    }
-
-    refreshNotes()
 }
 
 function addNote() {

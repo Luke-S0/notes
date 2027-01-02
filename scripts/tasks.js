@@ -64,6 +64,7 @@ let templates = JSON.parse(localStorage.getItem("templates")) || {}
 // temporary variables
 let noteDeleteId = 0;
 let noteMoveId = 0;
+let noteCopyId = 0;
 let editingNote = {}
 
 function createNoteContainer(id) {
@@ -113,7 +114,8 @@ function createNoteContainer(id) {
         const noteDuplicateBtn = document.createElement("button")
         noteDuplicateBtn.classList.add("button")
         noteDuplicateBtn.addEventListener("click", () => {
-            duplicateNote(noteDuplicateBtn)
+            noteCopyId = noteDuplicateBtn.parentElement.id
+            duplicateNote()
         })
         noteDuplicateBtn.textContent = "Copy"
         noteDiv.appendChild(noteDuplicateBtn)
@@ -186,9 +188,8 @@ function moveNote(direction) {
     noteMoveId = 0
 }
 
-function duplicateNote(element) {
-    const noteId = Date.now()
-    notes[noteId] = {
+function duplicateNote() {
+    notes[noteCopyId] = {
         title: notes[element.parentElement.id].title,
         content: notes[element.parentElement.id].content,
         colour: notes[element.parentElement.id].colour,
