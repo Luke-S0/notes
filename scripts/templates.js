@@ -30,22 +30,18 @@ let editingNote = {}
 
 function createNoteContainer(id) {
     const noteDiv = document.createElement("div")
-    try {
-        noteDiv.classList.add("displayed-note")
-        noteDiv.classList.add(notes[id].colour)
-        noteDiv.id = id
-        
-        const noteH2 = document.createElement("h2")
-        noteH2.textContent = notes[id].title
-        noteDiv.appendChild(noteH2)
+    noteDiv.classList.add("displayed-note")
+    noteDiv.classList.add(templates[id].colour)
+    noteDiv.id = id
+    
+    const noteH2 = document.createElement("h2")
+    noteH2.textContent = templates[id].title
+    noteDiv.appendChild(noteH2)
 
-        const noteP = document.createElement("p")
-        noteP.style.whiteSpace = "pre-line"
-        noteP.textContent = notes[id].content
-        noteDiv.appendChild(noteP)
-    } catch (err) {
-        throw new Error(`Attempted to create template container element for template which does not exist. This is likely caused by an invalid note ID in noteOrder. ${err}`)
-    }
+    const noteP = document.createElement("p")
+    noteP.style.whiteSpace = "pre-line"
+    noteP.textContent = templates[id].content
+    noteDiv.appendChild(noteP)
     
     const noteEditBtn = document.createElement("button")
     noteEditBtn.classList.add("button")

@@ -59,26 +59,7 @@ else if (viewMode === "false") viewMode = false
 else if (viewMode === null) viewMode = false
 else throw new Error("View mode must be 'true' or 'false'.")
 
-let templates = {
-    100: {
-        uiName: "Capture thought",
-        title: "[THOUGHT] ",
-        content: "",
-        colour: "blue"
-    },
-    101: {
-        uiName: "To-do",
-        title: "[TODO] ",
-        content: "",
-        colour: "orange"
-    },
-    102: {
-        uiName: "Quote",
-        title: "[QUOTE] ",
-        content: "",
-        colour: "violet"
-    }
-}
+let templates = JSON.parse(localStorage.getItem("templates")) || {}
 
 // temporary variables
 let noteDeleteId = 0;
