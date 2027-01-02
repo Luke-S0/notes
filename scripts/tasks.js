@@ -21,6 +21,9 @@ const metadataModalDismissBtn = document.getElementById("dismiss-metadata")
 const uncaughtErrorContainer = document.getElementById("uncaught-error-container")
 const uncaughtErrorMsg = document.getElementById("uncaught-error-msg")
 const toggleMode = document.getElementById("toggle-mode")
+const moveNoteModal = document.getElementById("move-note-dialog")
+const moveNoteUpBtn = document.getElementById("move-note-up")
+const moveNoteDownBtn = document.getElementById("move-note-down")
 
 window.addEventListener("error", (e) => {
     uncaughtErrorContainer.hidden = false;
@@ -50,6 +53,7 @@ else throw new Error("View mode must be 'true' or 'false'.")
 
 // temporary variables
 let elementOfNoteToDelete = "";
+let elementOfNoteToMove = ""
 let editingNote = {}
 
 function createNoteContainer(id) {
@@ -72,21 +76,13 @@ function createNoteContainer(id) {
     }
     
     if (!viewMode) {
-        const noteUpBtn = document.createElement("button")
-        noteUpBtn.classList.add("button")
-        noteUpBtn.addEventListener("click", () => {
-            moveNote(noteUpBtn, "up")
+        const noteMoveBtn = document.createElement("button")
+        noteMoveBtn.classList.add("button")
+        noteMoveBtn.addEventListener("click", () => {
+            callMoveNoteModal(noteMoveBtn)
         })
-        noteUpBtn.textContent = "▲"
-        noteDiv.appendChild(noteUpBtn)
-
-        const noteDownBtn = document.createElement("button")
-        noteDownBtn.classList.add("button")
-        noteDownBtn.addEventListener("click", () => {
-            moveNote(noteDownBtn, "down")
-        })
-        noteDownBtn.textContent = "▼"
-        noteDiv.appendChild(noteDownBtn)
+        noteMoveBtn.textContent = "🡙"
+        noteDiv.appendChild(noteMoveBtn)
 
         const noteEditBtn = document.createElement("button")
         noteEditBtn.classList.add("button")
@@ -133,6 +129,11 @@ function refreshNotes() {
     }
     localStorage.setItem("notes", JSON.stringify(notes))
     localStorage.setItem("order", JSON.stringify(notesOrder))
+}
+
+function callMoveNoteModal(element) {
+    elementOfNoteToMove = element
+    moveNoteModal.showModal()
 }
 
 function callNoteMetadataModal(element) {
@@ -338,4 +339,14 @@ toggleMode.addEventListener("click", () => {
         toggleMode.textContent = "Toggle view mode"
     }
     refreshNotes()
+})
+
+moveNoteUpBtn.addEventListener("click", () => {
+    moveNote(elementOfNoteToMove, "up");
+    moveNoteModal.close()
+})
+
+moveNoteDownBtn.addEventListener("click", () => {
+    moveNote(elementOfNoteToMove, "down");
+    moveNoteModal.close()
 })
