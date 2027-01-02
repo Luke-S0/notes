@@ -53,8 +53,8 @@ let elementOfNoteToDelete = "";
 let editingNote = {}
 
 function createNoteContainer(id) {
+    const noteDiv = document.createElement("div")
     try {
-        const noteDiv = document.createElement("div")
         noteDiv.classList.add("displayed-note")
         noteDiv.classList.add(notes[id].colour)
         noteDiv.id = id
