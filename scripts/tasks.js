@@ -117,9 +117,8 @@ function toggleViewMode() {
     if (!viewMode) {
         viewMode = true
         localStorage.setItem("viewMode", "true")
-        updateNoteContainer.hidden = true
+        hideUpdateNoteContainer()
         addNotesBtn.hidden = true
-        dismissUpdatedNoteBtn.hidden = true
         toggleMode.textContent = "Toggle editing mode"
         
     }
