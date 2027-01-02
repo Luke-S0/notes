@@ -80,16 +80,12 @@ function refreshNotes() {
 }
 
 function duplicateNote(element) {
-    const noteId = Date.now()
-    notes[noteId] = {
-        title: notes[element.parentElement.id].title,
-        content: notes[element.parentElement.id].content,
-        colour: notes[element.parentElement.id].colour,
-        created: new Date().toISOString(),
-        modified: new Date().toISOString()
+    const id = Date.now()
+    templates[id] = {
+        title: templates[element.parentElement.id].title,
+        content: templates[element.parentElement.id].content,
+        colour: templates[element.parentElement.id].colour,
     }
-
-    notesOrder.unshift(noteId)
 
     refreshNotes()
 }
@@ -102,11 +98,9 @@ function addNote() {
 function editNote(element) {
     editingNote = {
         id: element.parentElement.id,
-        title: notes[element.parentElement.id].title,
-        content: notes[element.parentElement.id].content,
-        colour: notes[element.parentElement.id].colour,
-        created: notes[element.parentElement.id].created,
-        modified: notes[element.parentElement.id].modified
+        title: templates[element.parentElement.id].title,
+        content: templates[element.parentElement.id].content,
+        colour: templates[element.parentElement.id].colour,
     }
 
     revealUpdateNoteContainer(`Edit "${editingNote.title}"`, "Update", true)
@@ -115,13 +109,12 @@ function editNote(element) {
 function callNoteDeletionModal(element) {
     noteDeleteId = Number(element.parentElement.id)
     deletionModal.showModal()
-    deletionModalTitle.textContent = notes[noteDeleteId].title
+    deletionModalTitle.textContent = templates[noteDeleteId].title
 }
 
 function deleteNote() {
     hideUpdateNoteContainer()
-    delete notes[noteDeleteId]
-    notesOrder.splice(notesOrder.indexOf(noteDeleteId),1)
+    delete templates[noteDeleteId]
     refreshNotes()
     noteDeleteId = 0
 }
@@ -175,17 +168,13 @@ function updateNote(mode) {
         title: noteTitleInput.value,
         content: noteContentInput.value,
         colour: noteColourInput.value,
-        modified: new Date().toISOString()
     }
 
     if (mode==="add") {
-        updatedNoteObject.created = new Date().toISOString()
         const noteId = Date.now()
-        notes[noteId] = updatedNoteObject
-        notesOrder.unshift(noteId)
+        templates[noteId] = updatedNoteObject
     } else if (mode==="edit") {
-        updatedNoteObject.created = editingNote.created
-        notes[editingNote.id] = updatedNoteObject
+        templates[editingNote.id] = updatedNoteObject
     }
 
     refreshNotes()
