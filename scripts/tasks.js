@@ -155,7 +155,6 @@ function moveNote(direction) {
             return
         } else {
             notesOrder[indexOfNoteId+1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId+1])[0]
-            refreshNotes()
         }
     }
     else if (direction === "up") {
@@ -164,7 +163,6 @@ function moveNote(direction) {
             return
         } else {
             notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
-            refreshNotes()
         }
     }
     else if (direction === "top") {
@@ -176,6 +174,7 @@ function moveNote(direction) {
         notesOrder.push(noteMoveId)
     }
 
+    refreshNotes()
     noteMoveId = 0
 }
 
