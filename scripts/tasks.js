@@ -27,6 +27,7 @@ const moveNoteDownBtn = document.getElementById("move-note-down")
 const moveNoteTopBtn = document.getElementById("move-note-top")
 const moveNoteBottomBtn = document.getElementById("move-note-bottom")
 const moveNoteCancelBtn = document.getElementById("move-note-cancel")
+const moveNoteModalTitle = document.getElementById("move-note-container-note-title")
 
 window.addEventListener("error", (e) => {
     uncaughtErrorContainer.hidden = false;
@@ -136,6 +137,7 @@ function refreshNotes() {
 
 function callMoveNoteModal(element) {
     noteMoveId = Number(element.parentElement.id)
+    moveNoteModalTitle.textContent = notes[noteMoveId].title
     moveNoteModal.showModal()
 }
 
