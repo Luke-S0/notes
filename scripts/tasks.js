@@ -52,7 +52,7 @@ else if (viewMode === null) viewMode = false
 else throw new Error("View mode must be 'true' or 'false'.")
 
 // temporary variables
-let elementOfNoteToDelete = "";
+let noteDeleteId = 0;
 let noteMoveId = 0;
 let editingNote = {}
 
@@ -144,7 +144,7 @@ function callNoteMetadataModal(element) {
     metadataModalJSON.textContent = JSON.stringify(notes[element.parentElement.id], null, " ")
 }
 
-function moveNote(element, direction) {
+function moveNote(direction) {
     const indexOfNoteId = notesOrder.indexOf(noteMoveId)
     if (direction === "down") {
         if (indexOfNoteId === notesOrder.length-1) {
@@ -202,17 +202,17 @@ function editNote(element) {
 }
 
 function callNoteDeletionModal(element) {
-    elementOfNoteToDelete = element
+    noteDeleteId = Number(element.parentElement.id)
     deletionModal.showModal()
-    deletionModalTitle.textContent = notes[elementOfNoteToDelete.parentElement.id].title
+    deletionModalTitle.textContent = notes[noteDeleteId].title
 }
 
-function deleteNote(element) {
+function deleteNote() {
     hideUpdateNoteContainer()
-    delete notes[element.parentElement.id]
-    notesOrder.splice(notesOrder.indexOf(Number(element.parentElement.id)),1)
+    delete notes[noteDeleteId]
+    notesOrder.splice(notesOrder.indexOf(noteDeleteId),1)
     refreshNotes()
-    elementOfNoteToDelete = ""
+    noteDeleteId = 0
 }
 
 function revealUpdateNoteContainer(heading, buttonLabel, useEditingNote=false) {
@@ -320,7 +320,7 @@ deletionModalCancelBtn.addEventListener("click", () => {
 })
 
 deletionModalConfirmBtn.addEventListener("click", () => {
-    deleteNote(elementOfNoteToDelete)
+    deleteNote(noteDeleteId)
     deletionModal.close()
 })
 
@@ -344,11 +344,11 @@ toggleMode.addEventListener("click", () => {
 })
 
 moveNoteUpBtn.addEventListener("click", () => {
-    moveNote(elementOfNoteToMove, "up");
+    moveNote("up");
     moveNoteModal.close()
 })
 
 moveNoteDownBtn.addEventListener("click", () => {
-    moveNote(elementOfNoteToMove, "down");
+    moveNote("down");
     moveNoteModal.close()
 })
