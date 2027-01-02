@@ -35,7 +35,11 @@ if (notesOrder.length === 0) {
     }
 }
 
-let viewMode = Boolean(localStorage.getItem("viewMode")) || false
+let viewMode = localStorage.getItem("viewMode")
+if (viewMode === "true") viewMode = true
+else if (viewMode === "false") viewMode = false
+else if (viewMode === null) viewMode = false
+else throw new Error("View mode must be 'true' or 'false'.")
 
 function refreshNotes() {
     editingNote = {}
