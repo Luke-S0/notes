@@ -1,0 +1,54 @@
+---
+layout: default
+title: Tasks App
+---
+<div id="uncaught-error-container" style="background-color: red; color: white;padding:12px;border-radius: 12px;" hidden>
+    <h3>Note taking functionality is not available right now due to an error.</h3>
+    <p id="uncaught-error-msg"></p>
+    <p>An error has occurred. Please try to refresh the page. If this doesn't work, you can clear localStorage by using "Settings" or using the "Request data deletion" link. If you cannot resolve this error, please create a GitHub issue.</p>
+</div>
+<button id="add-note" class="button" style="margin-top: 12px;">Add</button>
+<button id="dismiss-update-container" class="button" style="margin-top: 12px;" hidden>Dismiss</button>
+
+<div id="add-edit-note-container" class="updateNoteContainer" hidden>
+    <h2 id="update-contaniner-heading">Add note</h2>
+    <div style="display: grid;grid-template-columns: 20%;grid-template-rows: 60px;">
+        <h4 style="grid-area: 1/1;">Title</h4>
+        <input id="title" style="grid-area: 1/2;font-size:20px;font-weight:bold">
+        <h4 style="grid-area: 2/1;">Content</h4>
+        <textarea id="content" style="grid-area: 2 / 2; height: 80px; width: 100%;"></textarea>
+        <h4 style="grid-area: 3/1;">Colour</h4>
+        <select id="colour" style="grid-area: 3 / 2; height: 100%; width: 100%;">
+            <option value="red">Red</option>
+            <option value="orange">Orange</option>
+            <option value="yellow">Yellow</option>
+            <option value="lime">Lime</option>
+            <option value="green">Green</option>
+            <option value="teal">Teal</option>
+            <option value="cyan">Cyan</option>
+            <option value="blue">Blue</option>
+            <option value="indigo">Indigo</option>
+            <option value="violet">Violet</option>
+            <option value="grape">Grape</option>
+            <option value="pink">Pink</option>
+            <option value="gray">Gray</option>
+        </select>
+    </div>
+    <p id="submit-note-error" style="color: red" hidden></p>
+    
+    <button id="submit-note" class="button">Add note</button>
+    
+</div>
+
+<div id="notes-container">
+    <p>No notes yet :(</p>
+</div>
+
+<dialog id="confirm-deletion">
+    <h2>Delete <span id="delete-note-container-note-title"></span>?</h2>
+    <p>This cannot be undone.</p>
+    <button id="confirm-delete" class="button">Delete</button>
+    <button id="cancel-delete" class="button">Cancel</button>
+</dialog>
+
+<script src="scripts/templates.js" defer></script>

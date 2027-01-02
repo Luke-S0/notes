@@ -364,10 +364,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (viewMode) {
         hideUpdateNoteContainer()
         addNotesBtn.hidden = true
-        toggleMode.textContent = "Toggle editing mode"
+        toggleMode.textContent = "Edit"
     } else if (!viewMode) {
         addNotesBtn.hidden = false
-        toggleMode.textContent = "Toggle view mode"
+        toggleMode.textContent = "View"
     }
     refreshNotes()
 })
@@ -397,14 +397,14 @@ toggleMode.addEventListener("click", () => {
         localStorage.setItem("viewMode", "true")
         hideUpdateNoteContainer()
         addNotesBtn.hidden = true
-        toggleMode.textContent = "Toggle editing mode"
+        toggleMode.textContent = "Edit"
         
     }
     else if (viewMode) {
         viewMode = false
         localStorage.setItem("viewMode", "false")
         addNotesBtn.hidden = false
-        toggleMode.textContent = "Toggle view mode"
+        toggleMode.textContent = "View"
     }
     refreshNotes()
 })
