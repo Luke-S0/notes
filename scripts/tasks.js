@@ -26,11 +26,13 @@ window.addEventListener("error", (e) => {
     uncaughtErrorContainer.hidden = false;
     uncaughtErrorMsg.textContent = e.error;
     addNotesBtn.hidden = true;
+    toggleMode.hidden = true;
     notesContainer.hidden = true;
 })
 
+// get notes from localStorage
 let notes = JSON.parse(localStorage.getItem("notes")) || {}
-let editingNote = {}
+
 
 let notesOrder = JSON.parse(localStorage.getItem("order")) || []
 if (notesOrder.length === 0) {
@@ -40,28 +42,34 @@ if (notesOrder.length === 0) {
 }
 
 let viewMode = localStorage.getItem("viewMode")
+
 if (viewMode === "true") viewMode = true
 else if (viewMode === "false") viewMode = false
 else if (viewMode === null) viewMode = false
 else throw new Error("View mode must be 'true' or 'false'.")
 
+// temporary variables
 let elementOfNoteToDelete = "";
+let editingNote = {}
 
 function createNoteContainer(id) {
-    const noteDiv = document.createElement("div")
-    noteDiv.classList.add("displayed-note")
-    noteDiv.classList.add(notes[id].colour)
-    noteDiv.id = id
-    
-    
-    const noteH2 = document.createElement("h2")
-    noteH2.textContent = notes[id].title
-    noteDiv.appendChild(noteH2)
+    try {
+        const noteDiv = document.createElement("div")
+        noteDiv.classList.add("displayed-note")
+        noteDiv.classList.add(notes[id].colour)
+        noteDiv.id = id
+        
+        const noteH2 = document.createElement("h2")
+        noteH2.textContent = notes[id].title
+        noteDiv.appendChild(noteH2)
 
-    const noteP = document.createElement("p")
-    noteP.style.whiteSpace = "pre-line"
-    noteP.textContent = notes[id].content
-    noteDiv.appendChild(noteP)
+        const noteP = document.createElement("p")
+        noteP.style.whiteSpace = "pre-line"
+        noteP.textContent = notes[id].content
+        noteDiv.appendChild(noteP)
+    } catch (err) {
+        throw new Error(`Attempted to create note container element for note which does not exist. This is likely caused by an invalid note ID in noteOrder. ${err}`)
+    }
     
     if (!viewMode) {
         const noteUpBtn = document.createElement("button")
