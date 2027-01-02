@@ -24,6 +24,9 @@ const toggleMode = document.getElementById("toggle-mode")
 const moveNoteModal = document.getElementById("move-note-dialog")
 const moveNoteUpBtn = document.getElementById("move-note-up")
 const moveNoteDownBtn = document.getElementById("move-note-down")
+const moveNoteTopBtn = document.getElementById("move-note-top")
+const moveNoteBottomBtn = document.getElementById("move-note-bottom")
+const moveNoteCancelBtn = document.getElementById("move-note-cancel")
 
 window.addEventListener("error", (e) => {
     uncaughtErrorContainer.hidden = false;
@@ -163,6 +166,14 @@ function moveNote(direction) {
             notesOrder[indexOfNoteId-1] = notesOrder.splice(indexOfNoteId, 1, notesOrder[indexOfNoteId-1])[0]
             refreshNotes()
         }
+    }
+    else if (direction === "top") {
+        notesOrder.splice(indexOfNoteId, 1)
+        notesOrder.unshift(noteDeleteId)
+    }
+    else if (direction === "bottom") {
+        notesOrder.splice(indexOfNoteId, 1)
+        notesOrder.push(noteDeleteId)
     }
 
     noteMoveId = 0
@@ -350,5 +361,19 @@ moveNoteUpBtn.addEventListener("click", () => {
 
 moveNoteDownBtn.addEventListener("click", () => {
     moveNote("down");
+    moveNoteModal.close()
+})
+
+moveNoteTopBtn.addEventListener("click", () => {
+    moveNote("top");
+    moveNoteModal.close()
+})
+
+moveNoteBottomBtn.addEventListener("click", () => {
+    moveNote("bottom");
+    moveNoteModal.close()
+})
+
+moveNoteCancelBtn.addEventListener("click", () => {
     moveNoteModal.close()
 })
