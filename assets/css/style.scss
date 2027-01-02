@@ -205,7 +205,7 @@ body.dark-theme {
         background-color: #212529;
 
         .button {
-            background-color: #868e96;
+            background-color: #495057;
         }
     }
 
@@ -410,5 +410,178 @@ body.light-theme {
     }
     dialog::backdrop {
         background-color: rgba(241, 243, 245,0.7);
+    }
+}
+
+
+body.hc-light-theme {
+    background-color:#eee;
+    color: #000;
+    font-weight: 800;
+    
+
+    .button{
+        background-color: #000;
+        color: #fff;
+    }
+
+    select {
+        background-color: #000;
+        color: #fff;
+    }
+
+    .displayed-note {
+        background-color: #fff;
+        color: #fff;
+    }
+    
+    .displayed-note.red {
+        border: 6px solid #f00;
+
+        .button {
+            background-color: #f00;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.orange {
+        border: 6px solid #f90;
+        .button {
+            background-color: #f90;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.yellow {
+        border: 6px solid #ff0;
+
+        .button {
+            background-color: #ff0;
+            color: #000;
+        }
+    }
+
+    .displayed-note.lime {
+        border: 6px solid #af0;
+
+        .button {
+            background-color: #af0;
+            color: #000;
+        }
+    }
+
+    .displayed-note.green {
+        border: 6px solid #0f0;
+
+        .button {
+            background-color: #0f0;
+            color: #000;
+        }
+    }
+
+    .displayed-note.teal {
+        border: 6px solid #0fa;
+
+        .button {
+            background-color: #0fa;
+            color: #000;
+        }
+    }
+
+    .displayed-note.cyan {
+        border: 6px solid #0ff;
+
+        .button {
+            background-color: #0ff;
+            color: #000;
+        }
+    }
+
+    .displayed-note.blue {
+        border: 6px solid #00f;
+
+        .button {
+            background-color: #00f;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.indigo {
+        border: 6px solid #66f;
+
+        .button {
+            background-color: #66f;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.violet {
+        border: 6px solid #80f;
+
+        .button {
+            background-color: #80f;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.grape {
+        border: 6px solid #b2f;
+
+        .button {
+            background-color: #b2f;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.pink {
+        border: 6px solid #f0f;
+
+        .button {
+            background-color: #f0f;
+            color: #fff;
+        }
+    }
+
+    .displayed-note.gray {
+        border: 6px solid #000;
+
+        .button {
+            background-color: #000;
+            color: #fff;
+        }
+    }
+
+    
+
+    input, textarea {
+        background-color: #000;
+        color: #fff;
+    }
+
+    .updateNoteContainer {
+        background-color: #fff;
+        color: #000;
+        border: 10px solid #000;
+    }
+
+
+    .mobile-button {
+        background-color: #000;
+        color: #fff;
+        border-color: none
+    }
+
+    .menu-button {
+        background-color: #222;
+        color: #fff;
+        border-color: none;
+    }
+
+    dialog {
+        background-color: #fff;
+        color: #000
+    }
+    dialog::backdrop {
+        background-color: rgba(0, 0, 0,1);
     }
 }
