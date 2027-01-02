@@ -27,7 +27,6 @@ let notes = JSON.parse(localStorage.getItem("notes")) || {}
 let editingNote = {}
 
 let elementOfNoteToDelete = "";
-let viewMode = false;
 
 let notesOrder = JSON.parse(localStorage.getItem("order")) || []
 if (notesOrder.length === 0) {
@@ -35,6 +34,8 @@ if (notesOrder.length === 0) {
         notesOrder.unshift(Number(id))
     }
 }
+
+let viewMode = Boolean(localStorage.getItem("viewMode")) || false
 
 function refreshNotes() {
     editingNote = {}
@@ -112,6 +113,23 @@ function refreshNotes() {
     localStorage.setItem("order", JSON.stringify(notesOrder))
 }
 
+function toggleViewMode() {
+    if (!viewMode) {
+        viewMode = true
+        localStorage.setItem("viewMode", "true")
+        updateNoteContainer.hidden = true
+        addNotesBtn.hidden = true
+        dismissUpdatedNoteBtn.hidden = true
+        toggleMode.textContent = "Toggle editing mode"
+        
+    }
+    else if (viewMode) {
+        viewMode = false
+        localStorage.setItem("viewMode", "false")
+        addNotesBtn.hidden = false
+        toggleMode.textContent = "Toggle view mode"
+    }
+}
 function updateEditingNote(element) {
     editingNote = {
         id: element.parentElement.id,
@@ -277,6 +295,8 @@ submitUpdatedNoteBtn.addEventListener("click", () => {
 })
 
 document.addEventListener("DOMContentLoaded", () => {
+    // if view mode enabled in local storage
+    toggleViewMode()
     refreshNotes()
 })
 
@@ -307,16 +327,6 @@ window.addEventListener("error", (e) => {
 })
 
 toggleMode.addEventListener("click", () => {
-    if (!viewMode) {
-        viewMode = true
-        updateNoteContainer.hidden = true
-        addNotesBtn.hidden = true
-        dismissUpdatedNoteBtn.hidden = true
-        toggleMode.textContent = "Toggle editing mode"
-    }
-    else if (viewMode) {
-        viewMode = false
-        addNotesBtn.hidden = false
-        toggleMode.textContent = "Toggle view mode"
-    }
+    toggleViewMode()
+    refreshNotes()
 })
